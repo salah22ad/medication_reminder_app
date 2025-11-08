@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سياسة الخصوصية - تطبيق تذكير الأدوية</title>
+    
+    <!-- CSS المتقدم مع دعم الوضعين -->
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --primary-color: #007bff;
+            --secondary-color: #6f42c1;
+            --accent-color: #20c997;
+            --error-color: #dc3545;
+            --warning-color: #ffc107;
+            --border-color: #dee2e6;
+            --card-bg: #ffffff;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --font-main: 'Cairo', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            --spacing-xs: 8px;
+            --spacing-sm: 12px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --primary-color: #4dabf7;
+            --secondary-color: #9775fa;
+            --accent-color: #63e6be;
+            --error-color: #ff6b6b;
+            --warning-color: #ffd43b;
+            --border-color: #495057;
+            --card-bg: #2d2d2d;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            line-height: 1.7;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: var(--transition);
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: var(--spacing-md);
+        }
+        
+        .header {
+            text-align: center;
+            padding: var(--spacing-xl) var(--spacing-md);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius-lg);
+            margin-bottom: var(--spacing-xl);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="privacy" patternUnits="userSpaceOnUse" width="100" height="100"><rect x="10" y="10" width="2" height="2" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23privacy)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content-section {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .content-section h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .section-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+        
+        .content-section p {
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.8;
+        }
+        
+        .content-section ul, .content-section ol {
+            padding-right: var(--spacing-lg);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .content-section li {
+            margin-bottom: var(--spacing-xs);
+            line-height: 1.7;
+        }
+        
+        .important-note {
+            background: var(--warning-color);
+            color: #856404;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--warning-color);
+            margin: var(--spacing-md) 0;
+            font-weight: 500;
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: var(--spacing-md);
+            font-size: 1.3rem;
+        }
+        
+        .contact-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+        
+        .contact-item {
+            padding: var(--spacing-sm);
+            background: rgba(255,255,255,0.1);
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(10px);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: var(--spacing-xl) var(--spacing-md);
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            margin-top: var(--spacing-xl);
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, var(--accent-color) 0%, var(--accent-color) 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 0.2em;
+            background-position: 0 88%;
+            transition: background-size 0.25s ease-in;
+            padding: 0 4px;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--spacing-md) 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: var(--spacing-sm) var(--spacing-md);
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .data-table th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .data-table tr:nth-child(even) {
+            background: var(--bg-secondary);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--spacing-sm);
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .data-table {
+                font-size: 0.9rem;
+            }
+            
+            .data-table th,
+            .data-table td {
+                padding: var(--spacing-xs);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- رأس الصفحة -->
+        <header class="header">
+            <h1>🔒 سياسة الخصوصية</h1>
+            <p>التزامنا بحماية خصوصيتك وأمان بياناتك الطبية</p>
+        </header>
+
+        <!-- معلومات أساسية -->
+        <div class="content-section">
+            <h2><span class="section-icon">📋</span> نظرة عامة</h2>
+            <p><strong>تاريخ آخر تحديث:</strong> 6 نوفمبر 2025</p>
+            <p><strong>النسخة:</strong> 2.6.0</p>
+            <p>
+                مرحباً بك في تطبيق <strong>تذكير الأدوية</strong> ("التطبيق"). نحن ملتزمون بحماية خصوصيتك وضمان أمان 
+                بياناتك الطبية الشخصية. تشرح هذه السياسة كيفية جمعنا واستخدامنا وحماية المعلومات الشخصية لك.
+            </p>
+        </div>
+
+        <!-- البيانات التي نجمعها -->
+        <div class="content-section">
+            <h2><span class="section-icon">📊</span> البيانات التي نجمعها</h2>
+            
+            <h3>البيانات الشخصية الأساسية:</h3>
+            <ul>
+                <li>الاسم الكامل وعنوان البريد الإلكتروني</li>
+                <li>معلومات الاتصال (رقم الهاتف إن وجد)</li>
+                <li>تاريخ الميلاد والعمر</li>
+                <li>معلومات اللغة المفضلة</li>
+            </ul>
+
+            <h3>البيانات الطبية الحساسة:</h3>
+            <ul>
+                <li>أسماء الأدوية والجرعات</li>
+                <li>أوقات ومواعيد تناول الأدوية</li>
+                <li>الحالات الطبية والأمراض المزمنة</li>
+                <li>سجل الالتزام بتناول الأدوية</li>
+                <li>التفاعلات مع أفراد العائلة (في النسخة المميزة)</li>
+            </ul>
+
+            <h3>البيانات التقنية:</h3>
+            <ul>
+                <li>معلومات الجهاز ونظام التشغيل</li>
+                <li>عنوان IP وموقع الجهاز (إن وُجد)</li>
+                <li>نوع المتصفح وإعدادات اللغة</li>
+                <li>بيانات الاستخدام والتفاعل مع التطبيق</li>
+            </ul>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>نوع البيانات</th>
+                        <th>المصدر</th>
+                        <th>الغرض</th>
+                        <th>الاحتفاظ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>البيانات الشخصية</td>
+                        <td>إدخال المستخدم</td>
+                        <td>إنشاء الحساب</td>
+                        <td>طوال استخدام التطبيق</td>
+                    </tr>
+                    <tr>
+                        <td>البيانات الطبية</td>
+                        <td>إدخال المستخدم</td>
+                        <td>تذكيرات الأدوية</td>
+                        <td>طوال استخدام التطبيق</td>
+                    </tr>
+                    <tr>
+                        <td>بيانات الاستخدام</td>
+                        <td>استخدام التطبيق</td>
+                        <td>تحسين الخدمة</td>
+                        <td>12 شهر</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- كيفية استخدام البيانات -->
+        <div class="content-section">
+            <h2><span class="section-icon">🎯</span> كيفية استخدام بياناتك</h2>
+            
+            <h3>الأغراض الأساسية:</h3>
+            <ol>
+                <li><strong>تقديم الخدمات الأساسية:</strong> إرسال التذكيرات الموثوقة وتتبع التزامك</li>
+                <li><strong>المزامنة العائلية:</strong> مشاركة البيانات مع أفراد العائلة المختارين</li>
+                <li><strong>التحسين المستمر:</strong> تحليل استخدام التطبيق لتحسين تجربة المستخدم</li>
+                <li><strong>الأمان والحماية:</strong> حماية حساباتك ومنع الاستخدام غير المشروع</li>
+                <li><strong>التواصل معك:</strong> إرسال تحديثات مهمة وإشعارات الخدمة</li>
+            </ol>
+
+            <h3>الاستخدامات الإضافية (النسخة المميزة):</h3>
+            <ul>
+                <li>توصيات ذكية من الذكاء الاصطناعي لتحسين الجرعات</li>
+                <li>تحليل البيانات الطبية المتقدمة</li>
+                <li>مزامنة مع الأجهزة الذكية والساعات</li>
+                <li>تقديم تقارير مفصلة للطبيب</li>
+            </ul>
+        </div>
+
+        <!-- مشاركة البيانات -->
+        <div class="content-section">
+            <h2><span class="section-icon">🤝</span> مشاركة البيانات مع الأطراف الثالثة</h2>
+            
+            <div class="important-note">
+                <strong>التزام صارم:</strong> نحن لا نبيع أو نؤجر أو نتبادل بياناتك الشخصية مع أطراف ثالثة لأغراض تسويقية.
+            </div>
+
+            <h3>الخدمات التي نتعاون معها:</h3>
+            <ul>
+                <li><strong>Firebase (Google):</strong> قاعدة بيانات آمنة وإدارة المصادقة</li>
+                <li><strong>Firebase Analytics:</strong> تحليلات الاستخدام المجهولة</li>
+                <li><strong>Android Device:</strong> إشعارات نظام التشغيل</li>
+                <li><strong>Google Wear OS:</strong> تكامل مع الأجهزة القابلة للارتداء (اختياري)</li>
+            </ul>
+
+            <p><strong>شروط مشاركة البيانات:</strong></p>
+            <ul>
+                <li>جميع الخدمات تتوافق مع معايير الأمان الدولية</li>
+                <li>البيانات المرسلة مشفرة وناقلة آمنة</li>
+                <li>التعاقدات تحظر استخدام البيانات لأي غرض آخر</li>
+                <li>الحذف الفوري عند إلغاء الخدمة</li>
+            </ul>
+        </div>
+
+        <!-- أمان البيانات -->
+        <div class="content-section">
+            <h2><span class="section-icon">🛡️</span> أمان البيانات والحماية</h2>
+            
+            <h3>إجراءات الحماية المطبقة:</h3>
+            <ul>
+                <li><strong>التشفير المتقدم:</strong> AES-256 لجميع البيانات الطبية الحساسة</li>
+                <li><strong>المصادقة الثنائية:</strong> حماية إضافية للحسابات المميزة</li>
+                <li><strong>المصادقة بالفرققة (Biometric):</strong> دعم بصمة الإصبع والوجه</li>
+                <li><strong>سجلات الأمان:</strong> مراقبة جميع المحاولات للوصول للبيانات</li>
+                <li><strong>النسخ الاحتياطية الآمنة:</strong> حفظ مشفر للبيانات</li>
+                <li><strong>اختبارات الأمان الدورية:</strong> فحص الثغرات الأمنية بانتظام</li>
+            </ul>
+
+            <div class="important-note">
+                <strong>تنبيه:</strong> رغم جميع إجراءات الحماية، لا توجد طريقة آمنة 100% عبر الإنترنت. 
+                نوصي بتحديث التطبيق بانتظام واستخدام كلمات مرور قوية.
+            </div>
+        </div>
+
+        <!-- حقوقك في البيانات -->
+        <div class="content-section">
+            <h2><span class="section-icon">⚖️</span> حقوقك في البيانات</h2>
+            
+            <p>حسب قوانين حماية البيانات المعمول بها، لديك الحقوق التالية:</p>
+            
+            <h3>حقوق الوصول:</h3>
+            <ul>
+                <li>طلب نسخة من جميع البيانات التي نحتفظ بها عنك</li>
+                <li>معرفة كيفية استخدام بيانتك</li>
+                <li>تفاصيل المدة الزمنية للاحتفاظ بالبيانات</li>
+            </ul>
+
+            <h3>حقوق التصحيح والحذف:</h3>
+            <ul>
+                <li>تعديل أو تصحيح أي بيانات غير صحيحة</li>
+                <li>طلب حذف جميع بياناتك ("حق النسيان")</li>
+                <li>تقييد معالجة البيانات في ظروف معينة</li>
+            </ul>
+
+            <h3>حق النقل:</h3>
+            <ul>
+                <li>طلب بياناتك بصيغ قياسية (JSON, CSV)</li>
+                <li>نقل بياناتك لخدمة أخرى</li>
+            </ul>
+
+            <h3>كيفية ممارسة هذه الحقوق:</h3>
+            <ol>
+                <li>استخدم إعدادات التطبيق > الخصوصية</li>
+                <li>أرسل طلباً عبر البريد الإلكتروني</li>
+                <li>سنرد خلال 30 يوماً كحد أقصى</li>
+            </ol>
+        </div>
+
+        <!-- ملفات تعريف الارتباط والتقنيات -->
+        <div class="content-section">
+            <h2><span class="section-icon">🍪</span> ملفات تعريف الارتباط والتقنيات</h2>
+            
+            <p>نستخدم التقنيات التالية لتحسين تجربة الاستخدام:</p>
+            
+            <h3>عبر التطبيق:</h3>
+            <ul>
+                <li><strong>الإعدادات المحلية:</strong> حفظ تفضيلات اللغة ووضع الشاشة</li>
+                <li><strong>التخزين المحلي:</strong> حفظ الأدوية والمواعيد مؤقتاً</li>
+                <li><strong>التعريفات:</strong> معرف فريد لتتبع الاستخدام</li>
+            </ul>
+
+            <p><strong>التحكم:</strong> يمكنك إدارة هذه التقنيات من إعدادات التطبيق أو عبر إعدادات النظام.</p>
+        </div>
+
+        <!-- تحديثات السياسة -->
+        <div class="content-section">
+            <h2><span class="section-icon">🔄</span> تحديثات سياسة الخصوصية</h2>
+            
+            <p>قد نقوم بتحديث هذه السياسة من وقت لآخر لتحسينها أو الامتثال للقوانين الجديدة. عند حدوث تغييرات جوهرية:</p>
+            
+            <ul>
+                <li>سنرسل إشعاراً عبر التطبيق</li>
+                <li>سنرسل بريداً إلكترونياً للمستخدمين المشتركين</li>
+                <li>سنقوم بتحديث تاريخ "آخر تحديث" في أعلى هذه الصفحة</li>
+                <li>الاستمرار في استخدام التطبيق يعني موافقتك على التغييرات</li>
+            </ul>
+        </div>
+
+        <!-- الاحتفاظ بالبيانات -->
+        <div class="content-section">
+            <h2><span class="section-icon">⏰</span> فترة الاحتفاظ بالبيانات</h2>
+            
+            <p>نحتفظ ببياناتك حسب الجدول التالي:</p>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>نوع البيانات</th>
+                        <th>فترة الاحتفاظ</th>
+                        <th>سبب الاحتفاظ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>معلومات الحساب</td>
+                        <td>حذف الحساب</td>
+                        <td>لإدارة خدمة التطبيق</td>
+                    </tr>
+                    <tr>
+                        <td>البيانات الطبية</td>
+                        <td>30 يوماً بعد الحذف</td>
+                        <td>فترة تجريبية لاستعادة الحساب</td>
+                    </tr>
+                    <tr>
+                        <td>سجلات الأمان</td>
+                        <td>12 شهراً</td>
+                        <td>تحسين أمان الخدمة</td>
+                    </tr>
+                    <tr>
+                        <td>بيانات الاستخدام</td>
+                        <td>18 شهراً</td>
+                        <td>تحسين وتطوير الخدمة</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- المعلومات القانونية -->
+        <div class="content-section">
+            <h2><span class="section-icon">⚖️</span> المعلومات القانونية</h2>
+            
+            <h3>الامتثال للقوانين:</h3>
+            <ul>
+                <li>قانون حماية البيانات العامة الأوروبي (GDPR)</li>
+                <li>قانون الخصوصية الأمريكي (CCPA)</li>
+                <li>قوانين حماية البيانات في بلدان أخرى</li>
+            </ul>
+
+            <h3>الاختصاص القضائي:</h3>
+            <p>يتم تعيين أي نزاعات في محكمة ... (الموقع حسب قانون المستخدم).</p>
+
+            <h3>الاستثناءات:</h3>
+            <ul>
+                <li>الامتثال لأوامر قضائية أو قانونية</li>
+                <li>حماية حقوق أو سلامة أو أموالك</li>
+                <li>منع الاحتيال أو إساءة استخدام الخدمة</li>
+            </ul>
+        </div>
+
+        <!-- معلومات التواصل -->
+        <div class="contact-info">
+            <h3>📞 للتواصل معنا بخصوص الخصوصية</h3>
+            <p>إذا كان لديك أي استفسارات حول سياسة الخصوصية هذه:</p>
+            
+            <div class="contact-details">
+                <div class="contact-item">
+                    <strong>البريد الإلكتروني</strong><br>
+                    privacy@hppmedicationremimber.com
+                </div>
+                <div class="contact-item">
+                    <strong>منسق حماية البيانات</strong><br>
+                    dpo@hppmedicationremimber.com
+                </div>
+                <div class="contact-item">
+                    <strong>الإجابة على الشكاوى</strong><br>
+                    legal@hppmedicationremimber.com
+                </div>
+                <div class="contact-item">
+                    <strong>الموضوع النهائي</strong><br>
+                    privacy@services.com
+                </div>
+            </div>
+            
+            <p style="margin-top: var(--spacing-md); font-size: 0.9rem; opacity: 0.8;">
+                نحن نرد على جميع طلبات الخصوصية خلال 30 يوماً كحد أقصى
+            </p>
+        </div>
+
+        <!-- تذييل -->
+        <footer class="footer">
+            <p><strong>شكراً لك على ثقتك في تطبيقنا</strong></p>
+            <p>حماية خصوصيتك هي أولويتنا الأولى</p>
+            <p>الإصدار 2.6.0 - سياسة الخصوصية - نوفمبر 2025</p>
+        </footer>
+    </div>
+
+    <!-- سكريبت JavaScript للتحسينات -->
+    <script>
+        // كشف تلقائي للوضع الداكن
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        
+        // الاستماع لتغيير نظام الألوان
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+            if (e.matches) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+        });
+
+        // تحسين التمرير السلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // تتبع قراءة الوثيقة
+        let startTime = Date.now();
+        window.addEventListener('beforeunload', function() {
+            let timeSpent = Date.now() - startTime;
+            // إرسال إحصائيات إدرامية بدون بيانات شخصية
+            console.log('Privacy policy read for:', Math.floor(timeSpent / 1000), 'seconds');
+        });
+    </script>
+</body>
+</html>

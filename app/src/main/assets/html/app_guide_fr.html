@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide de l'Application Rappel de Médicaments</title>
+    
+    <!-- CSS avancé avec support de thème -->
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --primary-color: #007bff;
+            --secondary-color: #6f42c1;
+            --accent-color: #20c997;
+            --error-color: #dc3545;
+            --warning-color: #ffc107;
+            --border-color: #dee2e6;
+            --card-bg: #ffffff;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --font-main: 'Roboto', 'Arial', sans-serif;
+            --spacing-xs: 8px;
+            --spacing-sm: 12px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --primary-color: #4dabf7;
+            --secondary-color: #9775fa;
+            --accent-color: #63e6be;
+            --error-color: #ff6b6b;
+            --warning-color: #ffd43b;
+            --border-color: #495057;
+            --card-bg: #2d2d2d;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: var(--transition);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: var(--spacing-md);
+        }
+        
+        .header {
+            text-align: center;
+            padding: var(--spacing-xl) var(--spacing-md);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius-lg);
+            margin-bottom: var(--spacing-xl);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="medical" patternUnits="userSpaceOnUse" width="100" height="100"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23medical)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+        
+        .feature-card h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: var(--spacing-sm) 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list li::before {
+            content: "✓";
+            background: var(--accent-color);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .main-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .premium-features {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+        }
+        
+        .premium-features .feature-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            margin: var(--spacing-xl) 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: var(--spacing-md) var(--spacing-lg);
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            transform: translateY(-1px);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: var(--spacing-md);
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: var(--spacing-xs);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: var(--spacing-xl) var(--spacing-md);
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            margin-top: var(--spacing-xl);
+        }
+        
+        .tip-box {
+            background: var(--warning-color);
+            color: #856404;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--warning-color);
+            margin: var(--spacing-md) 0;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--spacing-sm);
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .main-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            margin: var(--spacing-xl) 0;
+            border-radius: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>💊 Guide de l'Application</h1>
+            <p>Votre guide complet pour utiliser l'application Rappel de Médicaments efficacement</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-number">1M+</span>
+                <div class="stat-label">Utilisateurs Actifs</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">98%</span>
+                <div class="stat-label">Taux de Satisfaction</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">24/7</span>
+                <div class="stat-label">Toujours Disponible</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">4</span>
+                <div class="stat-label">Langues Supportées</div>
+            </div>
+        </div>
+
+        <section class="main-features">
+            <div class="feature-card">
+                <h2><span class="feature-icon">⏰</span> Gestion des Rappels</h2>
+                <ul class="feature-list">
+                    <li>Créer plusieurs rappels personnalisés par jour</li>
+                    <li>Planification hebdomadaire avec horaires personnalisés pour chaque jour</li>
+                    <li>Rappels intelligents avancés avec intégration IA</li>
+                    <li>Notifications fiables avec livraison garantie</li>
+                    <li>Rappels avancés avec effets sonores et visuels</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h2><span class="feature-icon">👥</span> Gestion Familiale</h2>
+                <ul class="feature-list">
+                    <li>Ajouter des membres de la famille comme administrateurs</li>
+                    <li>Synchronisation en temps réel pour les conditions médicales</li>
+                    <li>Suivi précis de l'adhésion</li>
+                    <li>Rapports partagés pour les familles attentionnées</li>
+                    <li>Notifications de groupe intelligentes</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h2><span class="feature-icon">🌙</span> Modes Avancés</h2>
+                <ul class="feature-list">
+                    <li>Commutation automatique entre mode clair et sombre</li>
+                    <li>Personnalisation complète des thèmes de couleur</li>
+                    <li>Sauvegarde automatique des préférences</li>
+                    <li>Mode nuit pour le confort des yeux</li>
+                    <li>Design responsive pour toutes les tailles d'écran</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h2><span class="feature-icon">🌍</span> Langues Internationales</h2>
+                <ul class="feature-list">
+                    <li>Support complet de l'arabe avec direction RTL</li>
+                    <li>Détection automatique de la langue du téléphone</li>
+                    <li>Traduction instantanée de l'interface</li>
+                    <li>Diacritisation complète en arabe</li>
+                    <li>4 langues principales : Arabe, Anglais, Espagnol, Français</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="premium-features">
+            <h2 style="text-align: center; margin-bottom: var(--spacing-xl); font-size: 2rem;">
+                ⭐ Fonctionnalités Premium
+            </h2>
+            
+            <div class="main-features">
+                <div class="feature-card">
+                    <h2><span class="feature-icon">🤖</span> Intelligence Artificielle</h2>
+                    <ul class="feature-list">
+                        <li>Recommandations intelligentes pour des horaires optimaux</li>
+                        <li>Analyse des patterns et fréquences de médicaments</li>
+                        <li>Alertes intelligentes pour conditions médicales</li>
+                        <li>Suggestions d'optimisation des doses</li>
+                        <li>Analyse des données médicales personnelles</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h2><span class="feature-icon">⌚</span> Intégration Montre Intelligente</h2>
+                    <ul class="feature-list">
+                        <li>Notifications directes sur la montre</li>
+                        <li>Contrôle total depuis le poignet</li>
+                        <li>Synchronisation avec Google Fit</li>
+                        <li>Indicateurs de santé avancés</li>
+                        <li>Design optimisé pour montres intelligentes</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h2><span class="feature-icon">📊</span> Rapports et Analyses</h2>
+                    <ul class="feature-list">
+                        <li>Rapports détaillés hebdomadaires et mensuels</li>
+                        <li>Graphiques et diagrammes interactifs</li>
+                        <li>Analyse de l'adhésion et de la précision</li>
+                        <li>Exporter les données dans plusieurs formats</li>
+                        <li>Partager avec les médecins</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h2><span class="feature-icon">🔒</span> Sécurité et Confidentialité</h2>
+                    <ul class="feature-list">
+                        <li>Chiffrement avancé des données médicales</li>
+                        <li>Protection par authentification à deux facteurs</li>
+                        <li>Permissions familiales avancées</li>
+                        <li>Suppression complète du compte et des données</li>
+                        <li>Évaluations de sécurité élevées</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section>
+            <div class="feature-card">
+                <h2><span class="feature-icon">📱</span> Comment Commencer</h2>
+                <ol style="padding-left: var(--spacing-lg); line-height: 1.8;">
+                    <li><strong>Connexion :</strong> Vous pouvez commencer en tant qu'invité ou vous connecter avec votre compte</li>
+                    <li><strong>Ajouter un Médicament :</strong> Tapez sur le bouton "+" et choisissez le type de médicament</li>
+                    <li><strong>Définir les Horaires :</strong> Choisissez vos horaires de rappel préférés</li>
+                    <li><strong>Activer les Notifications :</strong> Assurez-vous que les notifications de l'application sont activées</li>
+                    <li><strong>Surveiller la Famille :</strong> Ajoutez des membres de la famille pour un suivi facile</li>
+                </ol>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 Conseil :</strong> Utilisez la synchronisation familiale pour surveiller facilement la prise de médicaments des enfants et des personnes âgées.
+            </div>
+
+            <div class="feature-card">
+                <h2><span class="feature-icon">⚙️</span> Paramètres Avancés</h2>
+                <ul class="feature-list">
+                    <li><strong>Personnaliser les Alertes :</strong> Choisissez les horaires et sons préférés</li>
+                    <li><strong>Activer la Synchronisation :</strong> Partager les données avec les membres de la famille</li>
+                    <li><strong>Gérer le Stockage :</strong> Sauvegarder sur Google Drive</li>
+                    <li><strong>Support Montre Intelligente :</strong> Connecter avec Android Wear</li>
+                    <li><strong>Sauvegarde :</strong> Garder vos données en sécurité</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="action-buttons">
+            <a href="terms_of_use_fr.html" class="btn btn-primary">📄 Conditions d'Utilisation</a>
+            <a href="privacy_policy_fr.html" class="btn btn-primary">🔒 Politique de Confidentialité</a>
+            <a href="account_deletion_fr.html" class="btn btn-primary">🗑️ Suppression de Compte</a>
+        </div>
+
+        <footer class="footer">
+            <p><strong>Application Rappel de Médicaments</strong></p>
+            <p>Nous créons une meilleure santé grâce à une technologie avancée</p>
+            <p>Version 2.6.0 - Mise à jour Novembre 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+            if (e.matches) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

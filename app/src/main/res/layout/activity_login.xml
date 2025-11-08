@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/splash_background"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp"
+    tools:context=".ui.activities.LoginActivity">
+
+    <!-- Logo and Title -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_marginBottom="24dp"
+            android:src="@drawable/ic_medication_vector"
+            android:tint="@color/on_primary" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tv_title"
+            style="@style/Text.Headline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:textAlignment="center"
+            android:textColor="@color/on_primary"
+            android:textStyle="bold"
+            tools:text="تذكير الأدوية" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tv_subtitle"
+            style="@style/Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAlignment="center"
+            android:textColor="@color/on_primary"
+            android:alpha="0.8"
+            tools:text="سجل دخولك لمتابعة أدويتك وحفظ بياناتك" />
+
+    </LinearLayout>
+
+    <!-- Login Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:orientation="vertical">
+
+        <!-- Google Sign In Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_google_login"
+            style="@style/Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginBottom="12dp"
+            android:backgroundTint="@color/surface"
+            android:textColor="@color/on_surface"
+            app:strokeColor="@color/primary"
+            app:strokeWidth="1dp"
+            app:icon="@drawable/google_icon"
+            app:iconTint="@null"
+            app:iconGravity="textStart"
+            android:text="@string/login_google" />
+
+        <!-- Continue as Guest Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_continue_as_guest"
+            style="@style/Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="@string/login_continue_as_guest"
+            android:textColor="@color/on_primary"
+            app:strokeColor="@color/on_primary"
+            app:strokeWidth="1dp" />
+
+    </LinearLayout>
+
+    <!-- Progress Bar -->
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:indeterminateTint="@color/on_primary"
+        android:visibility="gone" />
+
+</LinearLayout>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Use - Medication Reminder App</title>
+    
+    <!-- Advanced CSS with Dark/Light Theme Support -->
+    <style>
+        /* Root Variables for Colors */
+        :root {
+            /* Light Theme */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --primary-color: #007bff;
+            --secondary-color: #6f42c1;
+            --accent-color: #20c997;
+            --error-color: #dc3545;
+            --warning-color: #ffc107;
+            --border-color: #dee2e6;
+            --card-bg: #ffffff;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            
+            /* Fonts */
+            --font-main: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-secondary: 'Roboto Slab', Georgia, serif;
+            
+            /* Spacing */
+            --spacing-xs: 8px;
+            --spacing-sm: 12px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            
+            /* Border Radius */
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            
+            /* Transitions */
+            --transition: all 0.3s ease;
+        }
+        
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --primary-color: #4dabf7;
+            --secondary-color: #9775fa;
+            --accent-color: #51cf66;
+            --error-color: #ff6b6b;
+            --warning-color: #ffd43b;
+            --border-color: #495057;
+            --card-bg: #2d2d2d;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: var(--transition);
+            padding: var(--spacing-md);
+        }
+        
+        /* Language Dropdown */
+        .language-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            padding: var(--spacing-sm);
+            transition: var(--transition);
+        }
+        
+        .language-selector select {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 14px;
+            padding: var(--spacing-xs);
+            cursor: pointer;
+            outline: none;
+        }
+        
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            margin-top: 60px;
+            padding: var(--spacing-lg);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--border-radius-lg);
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Content Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            padding: var(--spacing-xl);
+            transition: var(--transition);
+        }
+        
+        /* Section Styles */
+        .section {
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .section h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: var(--spacing-md);
+            font-weight: 600;
+        }
+        
+        .section h3 {
+            color: var(--text-primary);
+            font-size: 1.4rem;
+            margin-bottom: var(--spacing-sm);
+            margin-top: var(--spacing-lg);
+            font-weight: 500;
+        }
+        
+        .section p {
+            margin-bottom: var(--spacing-sm);
+            text-align: justify;
+            color: var(--text-secondary);
+        }
+        
+        .section ul {
+            margin: var(--spacing-sm) 0;
+            padding-right: var(--spacing-lg);
+        }
+        
+        .section li {
+            margin-bottom: var(--spacing-xs);
+            color: var(--text-secondary);
+        }
+        
+        /* Highlight Boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            color: white;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            margin: var(--spacing-md) 0;
+        }
+        
+        .warning-box {
+            background-color: var(--warning-color);
+            color: var(--text-primary);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            margin: var(--spacing-md) 0;
+            font-weight: 500;
+        }
+        
+        .error-box {
+            background-color: var(--error-color);
+            color: white;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            margin: var(--spacing-md) 0;
+        }
+        
+        /* Last Updated */
+        .last-updated {
+            text-align: center;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-top: var(--spacing-xl);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--border-color);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: var(--spacing-sm);
+            }
+            
+            .language-selector {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: var(--spacing-md);
+                width: 100%;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: var(--spacing-md);
+            }
+            
+            .section h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="languageSelect" onchange="changeLanguage()">
+            <option value="en" selected>English</option>
+            <option value="ar">العربية</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+        </select>
+    </div>
+    
+    <div class="header">
+        <h1 id="pageTitle">Terms of Use</h1>
+        <p id="pageSubtitle">Medication Reminder App - Legal Terms and Conditions</p>
+    </div>
+    
+    <div class="container">
+        <!-- English Content -->
+        <div id="content-en" class="content">
+            <div class="section">
+                <h2>1. Acceptance of Terms</h2>
+                <p>By downloading, installing, accessing, or using the Medication Reminder App ("Service"), you agree to be bound by these Terms of Use ("Terms"). If you do not agree to these Terms, do not use the Service.</p>
+                
+                <p>These Terms apply to all users of the Service, including but not limited to users who contribute Content, information, and other materials or services on the Service.</p>
+            </div>
+            
+            <div class="section">
+                <h2>2. Description of Service</h2>
+                <p>The Medication Reminder App is a digital health application designed to help users manage their medication schedules, track medication adherence, and receive timely reminders for taking medications.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Important:</strong> This app is for medication management assistance only and is not a substitute for professional medical advice, diagnosis, or treatment.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>3. User Responsibilities</h2>
+                <h3>3.1 Account Registration</h3>
+                <p>To use certain features of the Service, you must register for an account. You agree to:</p>
+                <ul>
+                    <li>Provide accurate, current, and complete information during registration</li>
+                    <li>Maintain and promptly update your account information</li>
+                    <li>Maintain the security of your account password</li>
+                    <li>Accept all risks of unauthorized access to your account</li>
+                    <li>Notify us immediately of any unauthorized use of your account</li>
+                </ul>
+                
+                <h3>3.2 Acceptable Use</h3>
+                <p>You agree not to use the Service to:</p>
+                <ul>
+                    <li>Violate any applicable law or regulation</li>
+                    <li>Infringe the rights of others</li>
+                    <li>Transmit harmful, offensive, or inappropriate content</li>
+                    <li>Attempt to gain unauthorized access to the Service</li>
+                    <li>Interfere with the proper working of the Service</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>4. Medical Disclaimer</h2>
+                <div class="warning-box">
+                    <p><strong>Medical Advice Disclaimer:</strong> The Service provides medication management tools and reminders. This does not constitute medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.</p>
+                </div>
+                
+                <p>We strongly recommend that you:</p>
+                <ul>
+                    <li>Consult with your healthcare provider before making any medication changes</li>
+                    <li>Never stop taking prescribed medications without consulting your doctor</li>
+                    <li>Use the Service as a supplement to, not a replacement for, medical supervision</li>
+                    <li>Keep emergency contact information readily available</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>5. Privacy and Data Protection</h2>
+                <p>Your privacy is important to us. Please review our Privacy Policy, which also governs your use of the Service, to understand our practices.</p>
+                
+                <p>Key privacy commitments:</p>
+                <ul>
+                    <li>We collect only necessary information for service functionality</li>
+                    <li>Your medication data is encrypted and stored securely</li>
+                    <li>We do not sell your personal information to third parties</li>
+                    <li>You have control over your data and can request deletion at any time</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>6. Service Availability and Modifications</h2>
+                <p>We strive to provide reliable service but cannot guarantee uninterrupted access. The Service may be temporarily unavailable due to:</p>
+                <ul>
+                    <li>Scheduled maintenance</li>
+                    <li>Technical issues</li>
+                    <li>Force majeure events</li>
+                </ul>
+                
+                <p>We reserve the right to modify, suspend, or discontinue any part of the Service at any time with reasonable notice to users.</p>
+            </div>
+            
+            <div class="section">
+                <h2>7. Intellectual Property Rights</h2>
+                <p>The Service and its original content, features, and functionality are owned by the app developer and are protected by international copyright, trademark, patent, trade secret, and other intellectual property laws.</p>
+                
+                <p>You retain ownership of your content, but grant us a license to use, store, and display your content as necessary to provide the Service.</p>
+            </div>
+            
+            <div class="section">
+                <h2>8. Limitation of Liability</h2>
+                <div class="error-box">
+                    <p><strong>Important:</strong> To the maximum extent permitted by law, the Service is provided "as is" without warranties of any kind, express or implied.</p>
+                </div>
+                
+                <p>In no event shall we be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses.</p>
+            </div>
+            
+            <div class="section">
+                <h2>9. Indemnification</h2>
+                <p>You agree to defend, indemnify, and hold harmless the app developer, its affiliates, officers, agents, employees, and partners from and against any claims, liabilities, damages, losses, and expenses.</p>
+            </div>
+            
+            <div class="section">
+                <h2>10. Termination</h2>
+                <p>We may terminate or suspend your account and access to the Service immediately, without prior notice, for conduct that we believe violates these Terms or is harmful to other users, us, or third parties.</p>
+                
+                <p>Upon termination, your right to use the Service will cease immediately.</p>
+            </div>
+            
+            <div class="section">
+                <h2>11. Governing Law</h2>
+                <p>These Terms shall be governed by and construed in accordance with the laws of [Your Jurisdiction], without regard to its conflict of law provisions.</p>
+            </div>
+            
+            <div class="section">
+                <h2>12. Changes to Terms</h2>
+                <p>We may modify these Terms at any time. We will notify users of significant changes via the app or email. Your continued use of the Service after changes constitutes acceptance of the new Terms.</p>
+            </div>
+            
+            <div class="section">
+                <h2>13. Contact Information</h2>
+                <p>If you have any questions about these Terms of Use, please contact us:</p>
+                <ul>
+                    <li>Email: support@medicationreminder.app</li>
+                    <li>App: Settings → Help & Support</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Arabic Content -->
+        <div id="content-ar" class="content" style="display: none;">
+            <div class="section">
+                <h2>1. قبول الشروط</h2>
+                <p>بتحميل أو تثبيت أو الوصول إلى تطبيق تذكير الأدوية ("الخدمة") أو استخدامه، فإنك توافق على الالتزام بشروط الاستخدام هذه ("الشروط"). إذا كنت لا توافق على هذه الشروط، فلا تستخدم الخدمة.</p>
+            </div>
+            
+            <div class="section">
+                <h2>2. وصف الخدمة</h2>
+                <p>تطبيق تذكير الأدوية هو تطبيق صحة رقمي مصمم لمساعدة المستخدمين على إدارة جداول أدويتهم، وتتبع الامتثال للأدوية، وتلقي تذكيرات في الوقت المناسب لأخذ الأدوية.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>مهم:</strong> هذا التطبيق للمساعدة في إدارة الأدوية فقط وليس بديلاً عن النصيحة الطبية المهنية أو التشخيص أو العلاج.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>3. مسؤوليات المستخدم</h2>
+                <h3>3.1 تسجيل الحساب</h3>
+                <p>لاستخدام ميزات معينة من الخدمة، يجب أن تسجل حساباً. توافق على:</p>
+                <ul>
+                    <li>توفير معلومات دقيقة وحالية وكاملة أثناء التسجيل</li>
+                    <li>الحفاظ على معلومات حسابك وتحديثها فوراً</li>
+                    <li>الحفاظ على أمان كلمة مرور حسابك</li>
+                    <li>قبول جميع مخاطر الوصول غير المصرح به إلى حسابك</li>
+                    <li>إبلاغنا فوراً عن أي استخدام غير مصرح به لحسابك</li>
+                </ul>
+                
+                <h3>3.2 الاستخدام المقبول</h3>
+                <p>توافق على عدم استخدام الخدمة لـ:</p>
+                <ul>
+                    <li>انتهاك أي قانون أو لائحة قابلة للتطبيق</li>
+                    <li>انتهاك حقوق الآخرين</li>
+                    <li>نقل محتوى ضار أو مسيء أو غير مناسب</li>
+                    <li>محاولة الحصول على وصول غير مصرح به إلى الخدمة</li>
+                    <li>التدخل في العمل السليم للخدمة</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Spanish Content -->
+        <div id="content-es" class="content" style="display: none;">
+            <div class="section">
+                <h2>1. Aceptación de Términos</h2>
+                <p>Al descargar, instalar, acceder o usar la Aplicación de Recordatorio de Medicamentos ("Servicio"), usted acepta estar vinculado por estos Términos de Uso ("Términos").</p>
+            </div>
+            
+            <div class="section">
+                <h2>2. Descripción del Servicio</h2>
+                <p>La Aplicación de Recordatorio de Medicamentos es una aplicación de salud digital diseñada para ayudar a los usuarios a gestionar sus horarios de medicamentos.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Importante:</strong> Esta aplicación es solo para asistencia en la gestión de medicamentos.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- French Content -->
+        <div id="content-fr" class="content" style="display: none;">
+            <div class="section">
+                <h2>1. Acceptation des Conditions</h2>
+                <p>En téléchargeant, installant, accédant ou utilisant l'Application de Rappel de Médicaments ("Service"), vous acceptez d'être lié par ces Conditions d'Utilisation ("Conditions").</p>
+            </div>
+            
+            <div class="section">
+                <h2>2. Description du Service</h2>
+                <p>L'Application de Rappel de Médicaments est une application de santé numérique conçue pour aider les utilisateurs à gérer leurs horaires de médicaments.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Important:</strong> Cette application est uniquement pour l'assistance en gestion de médicaments.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="last-updated">
+            <p id="lastUpdated">Last Updated: November 6, 2025</p>
+        </div>
+    </div>
+    
+    <script>
+        // Language content data
+        const languageData = {
+            en: {
+                pageTitle: "Terms of Use",
+                pageSubtitle: "Medication Reminder App - Legal Terms and Conditions",
+                lastUpdated: "Last Updated: November 6, 2025"
+            },
+            ar: {
+                pageTitle: "شروط الاستخدام",
+                pageSubtitle: "تطبيق تذكير الأدوية - الشروط القانونية والأحكام",
+                lastUpdated: "آخر تحديث: 6 نوفمبر 2025"
+            },
+            es: {
+                pageTitle: "Términos de Uso",
+                pageSubtitle: "Aplicación de Recordatorio de Medicamentos - Términos Legales y Condiciones",
+                lastUpdated: "Última Actualización: 6 de Noviembre de 2025"
+            },
+            fr: {
+                pageTitle: "Conditions d'Utilisation",
+                pageSubtitle: "Application de Rappel de Médicaments - Conditions Légales",
+                lastUpdated: "Dernière Mise à Jour: 6 Novembre 2025"
+            }
+        };
+        
+        function changeLanguage() {
+            const selectedLang = document.getElementById('languageSelect').value;
+            
+            // Hide all content
+            document.querySelectorAll('.content').forEach(content => {
+                content.style.display = 'none';
+            });
+            
+            // Show selected language content
+            document.getElementById('content-' + selectedLang).style.display = 'block';
+            
+            // Update page text
+            const data = languageData[selectedLang];
+            document.getElementById('pageTitle').textContent = data.pageTitle;
+            document.getElementById('pageSubtitle').textContent = data.pageSubtitle;
+            document.getElementById('lastUpdated').textContent = data.lastUpdated;
+            
+            // Update direction for RTL languages
+            const html = document.documentElement;
+            if (selectedLang === 'ar') {
+                html.setAttribute('dir', 'rtl');
+                html.setAttribute('lang', 'ar');
+            } else {
+                html.setAttribute('dir', 'ltr');
+                html.setAttribute('lang', selectedLang);
+            }
+            
+            // Save preference
+            localStorage.setItem('preferredLanguage', selectedLang);
+        }
+        
+        // Load saved language preference
+        window.onload = function() {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+            document.getElementById('languageSelect').value = savedLang;
+            changeLanguage();
+        };
+    </script>
+</body>
+</html>

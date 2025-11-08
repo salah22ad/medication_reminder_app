@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Account Management -->
+    <string name="account_management_title">إدارة الحساب</string>
+    <string name="account_type_premium">حساب مميز</string>
+    <string name="account_type_guest">حساب ضيف</string>
+    <string name="account_type_family">حساب العائلة</string>
+    <string name="registration_date">تاريخ التسجيل</string>
+    <string name="member_since">عضو منذ %1$s</string>
+    
+    <!-- Account Actions -->
+    <string name="account_management_actions">إدارة الحساب</string>
+    <string name="export_data">تصدير البيانات</string>
+    <string name="change_password">تغيير كلمة المرور</string>
+    <string name="privacy_settings">إعدادات الخصوصية</string>
+    
+    <!-- Account Deletion -->
+    <string name="delete_account_section_title">حذف الحساب</string>
+    <string name="delete_account_warning">تحذير: حذف الحساب سيؤدي إلى فقدان جميع بياناتك وتذكيراتك. هذا الإجراء لا يمكن التراجع عنه.</string>
+    <string name="account_deletion_requested">تم طلب حذف الحساب</string>
+    <string name="deletion_countdown">متبقي %1$d يوماً قبل الحذف النهائي</string>
+    <string name="deletion_hours_remaining">متبقي %1$d ساعة و%2$d دقيقة</string>
+    <string name="request_account_deletion">طلب حذف الحساب</string>
+    <string name="restore_account">استعادة الحساب</string>
+    
+    <!-- Support -->
+    <string name="support_section_title">الدعم والمساعدة</string>
+    <string name="contact_support">التواصل مع الدعم</string>
+    <string name="view_app_guide">عرض دليل التطبيق</string>
+    
+    <!-- Dialog Messages -->
+    <string name="confirm_delete_title">تأكيد حذف الحساب</string>
+    <string name="confirm_delete_message">هل أنت متأكد من رغبتك في حذف حسابك؟ سيتم حذف جميع بياناتك تذكيراتك نهائياً.</string>
+    <string name="confirm_delete_dangerous">تحذير خطير: هذا الإجراء لا يمكن التراجع عنه. سيتم حذف جميع بياناتك والتذكيرات والملفات المرتبطة بحسابك.</string>
+    <string name="delete_confirmation_message">تم طلب حذف حسابك. لديك 30 يوماً لاستعادة حسابك. بعد انتهاء هذه الفترة، سيتم حذف جميع بياناتك نهائياً.</string>
+    <string name="restore_confirmation_message">تم استعادة حسابك بنجاح. لم تعد في فترة الحذف.</string>
+    <string name="data_export_success">تم تصدير بياناتك بنجاح إلى مجلد التحميلات</string>
+    <string name="password_change_success">تم تغيير كلمة المرور بنجاح</string>
+    <string name="generic_error">حدث خطأ. يرجى المحاولة مرة أخرى.</string>
+    <string name="network_error">خطأ في الاتصال. تأكد من اتصالك بالإنترنت.</string>
+    
+    <!-- Loading States -->
+    <string name="loading">جاري التحميل...</string>
+    <string name="processing">جاري المعالجة...</string>
+    <string name="deleting_account">جاري حذف الحساب...</string>
+    <string name="restoring_account">جاري استعادة الحساب...</string>
+    <string name="exporting_data">جاري تصدير البيانات...</string>
+    <string name="changing_password">جاري تغيير كلمة المرور...</string>
+    
+    <!-- Error Messages -->
+    <string name="account_not_found">الحساب غير موجود</string>
+    <string name="invalid_email">البريد الإلكتروني غير صحيح</string>
+    <string name="weak_password">كلمة المرور ضعيفة جداً</string>
+    <string name="password_mismatch">كلمات المرور غير متطابقة</string>
+    <string name="operation_failed">فشلت العملية</string>
+    <string name="deletion_already_requested">تم طلب حذف الحساب بالفعل</string>
+    <string name="restoration_failed">فشلت عملية الاستعادة</string>
+    <string name="export_failed">فشل تصدير البيانات</string>
+    
+    <!-- Success Messages -->
+    <string name="deletion_requested">تم طلب حذف الحساب بنجاح</string>
+    <string name="account_restored">تم استعادة الحساب بنجاح</string>
+    <string name="operation_completed">تمت العملية بنجاح</string>
+    <string name="settings_updated">تم تحديث الإعدادات</string>
+    
+    <!-- Status Messages -->
+    <string name="status_active">نشط</string>
+    <string name="status_pending_deletion">في انتظار الحذف</string>
+    <string name="status_expired">منتهي الصلاحية</string>
+    <string name="status_restored">مستعاد</string>
+    
+    <!-- Actions -->
+    <string name="confirm">تأكيد</string>
+    <string name="cancel">إلغاء</string>
+    <string name="ok">موافق</string>
+    <string name="yes">نعم</string>
+    <string name="no">لا</string>
+    <string name="close">إغلاق</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="done">تم</string>
+    <string name="continue_text">متابعة</string>
+    
+    <!-- Notifications -->
+    <string name="notification_account_deletion_30">تم طلب حذف حسابك. لديك 30 يوماً لاستعادة حسابك.</string>
+    <string name="notification_account_deletion_15">متبقي 15 يوماً على حذف حسابك. يمكنك استعادة حسابك الآن.</string>
+    <string name="notification_account_deletion_7">متبقي 7 أيام على حذف حسابك. تم حذف بياناته بالفعل.</string>
+    <string name="notification_account_deletion_final">تم حذف حسابك نهائياً. جميع بياناتك وتميذراتك لم تعد متاحة.</string>
+    <string name="notification_account_restored">تم استعادة حسابك بنجاح.</string>
+    
+    <!-- Additional Strings -->
+    <string name="account_info">معلومات الحساب</string>
+    <string name="security_settings">إعدادات الأمان</string>
+    <string name="data_management">إدارة البيانات</string>
+    <string name="account_health">صحة الحساب</string>
+    <string name="data_privacy">خصوصية البيانات</string>
+    <string name="backup_settings">إعدادات النسخ الاحتياطي</string>
+</resources>

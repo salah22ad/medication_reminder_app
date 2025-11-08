@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Deletion - Medication Reminder App</title>
+    
+    <!-- Advanced CSS with Dark/Light Theme Support -->
+    <style>
+        /* Root Variables for Colors */
+        :root {
+            /* Light Theme */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --primary-color: #007bff;
+            --secondary-color: #6f42c1;
+            --accent-color: #20c997;
+            --error-color: #dc3545;
+            --warning-color: #ffc107;
+            --border-color: #dee2e6;
+            --card-bg: #ffffff;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            
+            /* Fonts */
+            --font-main: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-secondary: 'Roboto Slab', Georgia, serif;
+            
+            /* Spacing */
+            --spacing-xs: 8px;
+            --spacing-sm: 12px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            
+            /* Border Radius */
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            
+            /* Transitions */
+            --transition: all 0.3s ease;
+        }
+        
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --primary-color: #4dabf7;
+            --secondary-color: #9775fa;
+            --accent-color: #51cf66;
+            --error-color: #ff6b6b;
+            --warning-color: #ffd43b;
+            --border-color: #495057;
+            --card-bg: #2d2d2d;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: var(--transition);
+            padding: var(--spacing-md);
+        }
+        
+        /* Language Dropdown */
+        .language-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            padding: var(--spacing-sm);
+            transition: var(--transition);
+        }
+        
+        .language-selector select {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 14px;
+            padding: var(--spacing-xs);
+            cursor: pointer;
+            outline: none;
+        }
+        
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            margin-top: 60px;
+            padding: var(--spacing-lg);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--border-radius-lg);
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Content Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            padding: var(--spacing-xl);
+            transition: var(--transition);
+        }
+        
+        /* Section Styles */
+        .section {
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .section h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: var(--spacing-md);
+            font-weight: 600;
+        }
+        
+        .section h3 {
+            color: var(--text-primary);
+            font-size: 1.4rem;
+            margin-bottom: var(--spacing-sm);
+            margin-top: var(--spacing-lg);
+            font-weight: 500;
+        }
+        
+        .section p {
+            margin-bottom: var(--spacing-sm);
+            text-align: justify;
+            color: var(--text-secondary);
+        }
+        
+        .section ul {
+            margin: var(--spacing-sm) 0;
+            padding-right: var(--spacing-lg);
+        }
+        
+        .section li {
+            margin-bottom: var(--spacing-xs);
+            color: var(--text-secondary);
+        }
+        
+        /* Info Boxes */
+        .info-box {
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            color: white;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            margin: var(--spacing-md) 0;
+        }
+        
+        .warning-box {
+            background-color: var(--warning-color);
+            color: var(--text-primary);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            margin: var(--spacing-md) 0;
+            font-weight: 500;
+        }
+        
+        .danger-box {
+            background-color: var(--error-color);
+            color: white;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            margin: var(--spacing-md) 0;
+        }
+        
+        /* Steps */
+        .steps-container {
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-md);
+            padding: var(--spacing-md);
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+        
+        .step-number {
+            background-color: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: var(--spacing-md);
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step h4 {
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        /* Contact Info */
+        .contact-info {
+            background-color: var(--bg-secondary);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius);
+            margin: var(--spacing-lg) 0;
+        }
+        
+        /* Last Updated */
+        .last-updated {
+            text-align: center;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-top: var(--spacing-xl);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--border-color);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: var(--spacing-sm);
+            }
+            
+            .language-selector {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: var(--spacing-md);
+                width: 100%;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: var(--spacing-md);
+            }
+            
+            .section h2 {
+                font-size: 1.5rem;
+            }
+            
+            .step {
+                flex-direction: column;
+            }
+            
+            .step-number {
+                margin-left: 0;
+                margin-bottom: var(--spacing-sm);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="languageSelect" onchange="changeLanguage()">
+            <option value="en" selected>English</option>
+            <option value="ar">العربية</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+        </select>
+    </div>
+    
+    <div class="header">
+        <h1 id="pageTitle">Account Deletion</h1>
+        <p id="pageSubtitle">Medication Reminder App - Account Management & Data Deletion</p>
+    </div>
+    
+    <div class="container">
+        <!-- English Content -->
+        <div id="content-en" class="content">
+            <div class="section">
+                <h2>1. Understanding Account Deletion</h2>
+                <div class="info-box">
+                    <p><strong>Important:</strong> Account deletion is a permanent action that cannot be undone. Please read this information carefully before proceeding.</p>
+                </div>
+                <p>When you delete your account, all your personal data, medication schedules, reminders, and associated information will be permanently removed from our systems. This process is designed to protect your privacy and comply with data protection regulations.</p>
+            </div>
+            
+            <div class="section">
+                <h2>2. What Happens When You Delete Your Account</h2>
+                <h3>2.1 Immediate Effects</h3>
+                <ul>
+                    <li>All medication reminders will be cancelled immediately</li>
+                    <li>Your access to the app will be suspended</li>
+                    <li>All family member connections will be removed</li>
+                    <li>Your premium subscription will be terminated</li>
+                </ul>
+                
+                <h3>2.2 30-Day Trial Period</h3>
+                <div class="warning-box">
+                    <p><strong>30-Day Grace Period:</strong> After deletion, your account enters a 30-day trial period where your data is retained but not accessible.</p>
+                </div>
+                <p>During this period:</p>
+                <ul>
+                    <li>Your data remains in backup systems but is not accessible</li>
+                    <li>You can restore your account within 30 days</li>
+                    <li>No new data can be added during this period</li>
+                    <li>After 30 days, all data is permanently deleted</li>
+                </ul>
+                
+                <h3>2.3 Permanent Deletion</h3>
+                <div class="danger-box">
+                    <p><strong>Warning:</strong> After the 30-day period, all your data will be permanently deleted and cannot be recovered.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>3. Data Deletion Process</h2>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Account Deletion Request</h4>
+                            <p>You initiate account deletion through the app settings or by contacting support.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Confirmation Required</h4>
+                            <p>You'll receive a confirmation email with a secure link to verify your identity.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>30-Day Trial Period Begins</h4>
+                            <p>Your account enters the grace period. Data is retained but not accessible.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Permanent Deletion</h4>
+                            <p>After 30 days, all data is permanently removed from all systems.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>4. Restoring Your Account</h2>
+                <p>During the 30-day trial period, you can restore your account by:</p>
+                <ul>
+                    <li>Logging back into the app with your original credentials</li>
+                    <li>Contacting our support team to request account restoration</li>
+                    <li>Using the restoration link in your confirmation email</li>
+                </ul>
+                <div class="info-box">
+                    <p><strong>Restoration Benefits:</strong> When you restore your account, all your previous data and settings will be recovered exactly as they were before deletion.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>5. Data Privacy and Compliance</h2>
+                <p>Our account deletion process is designed to comply with international data protection laws:</p>
+                <ul>
+                    <li><strong>GDPR (European Union):</strong> Right to erasure and data portability</li>
+                    <li><strong>CCPA (California):</strong> Right to delete personal information</li>
+                    <li><strong>LGPD (Brazil):</strong> Right to data elimination</li>
+                    <li><strong>Other Regulations:</strong> Compliance with local data protection laws</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>6. Important Considerations</h2>
+                <div class="warning-box">
+                    <p><strong>Before Deleting:</strong> Please ensure you have exported any important data, downloaded reports, or transferred information you might need in the future.</p>
+                </div>
+                
+                <h3>6.1 Backups and Recovery</h3>
+                <p>While your data is backed up for the 30-day period:</p>
+                <ul>
+                    <li>Backups are stored securely and encrypted</li>
+                    <li>Only authorized personnel can access deletion records</li>
+                    <li>Backup systems are separate from active systems</li>
+                    <li>After 30 days, all backups are also deleted</li>
+                </ul>
+                
+                <h3>6.2 Legal Requirements</h3>
+                <p>We may be required by law to retain certain information for specified periods. This typically applies to:</p>
+                <ul>
+                    <li>Financial transaction records</li>
+                    <li>Legal compliance requirements</li>
+                    <li>Regulatory reporting obligations</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>7. How to Delete Your Account</h2>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Access Account Settings</h4>
+                            <p>Go to Settings → Account Management → Delete Account</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Review Deletion Information</h4>
+                            <p>Read all information about what will be deleted and the 30-day grace period.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Confirm Deletion</h4>
+                            <p>Enter your password and confirm that you understand the consequences.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Verify via Email</h4>
+                            <p>Check your email for the verification link and click to confirm.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-info">
+                <h2>8. Need Help?</h2>
+                <p>If you have questions about account deletion or need assistance, please contact our support team:</p>
+                <ul>
+                    <li><strong>Email:</strong> support@medicationreminder.app</li>
+                    <li><strong>App Support:</strong> Settings → Help & Support</li>
+                    <li><strong>Response Time:</strong> We typically respond within 24 hours</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Arabic Content -->
+        <div id="content-ar" class="content" style="display: none;">
+            <div class="section">
+                <h2>1. فهم حذف الحساب</h2>
+                <div class="info-box">
+                    <p><strong>مهم:</strong> حذف الحساب إجراء دائم لا يمكن التراجع عنه. يرجى قراءة هذه المعلومات بعناية قبل المتابعة.</p>
+                </div>
+                <p>عند حذف حسابك، سيتم إزالة جميع بياناتك الشخصية، جداول الأدوية، التذكيرات، والمعلومات المرتبطة بشكل دائم من أنظمتنا. تم تصميم هذه العملية لحماية خصوصيتك والامتثال لقوانين حماية البيانات.</p>
+            </div>
+            
+            <div class="section">
+                <h2>2. ما يحدث عند حذف حسابك</h2>
+                <h3>2.1 التأثيرات الفورية</h3>
+                <ul>
+                    <li>سيتم إلغاء جميع تذكيرات الأدوية فوراً</li>
+                    <li>سيتم تعليق وصولك إلى التطبيق</li>
+                    <li>سيتم إزالة جميع روابط أفراد العائلة</li>
+                    <li>سيتم إنهاء اشتراكك المميز</li>
+                </ul>
+                
+                <h3>2.2 فترة التجربة 30 يوم</h3>
+                <div class="warning-box">
+                    <p><strong>فترة سماح 30 يوماً:</strong> بعد الحذف، يدخل حسابك فترة تجربة لمدة 30 يوماً حيث يتم الاحتفاظ ببياناتك ولكنها غير متاحة.</p>
+                </div>
+                <p>خلال هذه الفترة:</p>
+                <ul>
+                    <li>تبقى بياناتك في أنظمة النسخ الاحتياطية ولكنها غير متاحة</li>
+                    <li>يمكنك استعادة حسابك خلال 30 يوماً</li>
+                    <li>لا يمكن إضافة بيانات جديدة خلال هذه الفترة</li>
+                    <li>بعد 30 يوماً، يتم حذف جميع البيانات بشكل دائم</li>
+                </ul>
+                
+                <h3>2.3 الحذف الدائم</h3>
+                <div class="danger-box">
+                    <p><strong>تحذير:</strong> بعد فترة 30 يوماً، سيتم حذف جميع بياناتك بشكل دائم ولا يمكن استردادها.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Spanish Content -->
+        <div id="content-es" class="content" style="display: none;">
+            <div class="section">
+                <h2>1. Comprensión de la Eliminación de Cuenta</h2>
+                <div class="info-box">
+                    <p><strong>Importante:</strong> La eliminación de cuenta es una acción permanente que no se puede deshacer. Por favor lea esta información cuidadosamente antes de proceder.</p>
+                </div>
+                <p>Cuando elimine su cuenta, todos sus datos personales, horarios de medicamentos, recordatorios e información asociada se eliminarán permanentemente de nuestros sistemas.</p>
+            </div>
+        </div>
+        
+        <!-- French Content -->
+        <div id="content-fr" class="content" style="display: none;">
+            <div class="section">
+                <h2>1. Compréhension de la Suppression de Compte</h2>
+                <div class="info-box">
+                    <p><strong>Important:</strong> La suppression de compte est une action permanente qui ne peut pas être annulée. Veuillez lire attentivement ces informations avant de continuer.</p>
+                </div>
+                <p>Cuando suprima su cuenta, todos sus datos personales, horarios de medicamentos, recordatorios e información asociada se eliminarán permanentemente de nuestros sistemas.</p>
+            </div>
+        </div>
+        
+        <div class="last-updated">
+            <p id="lastUpdated">Last Updated: November 6, 2025</p>
+        </div>
+    </div>
+    
+    <script>
+        // Language content data
+        const languageData = {
+            en: {
+                pageTitle: "Account Deletion",
+                pageSubtitle: "Medication Reminder App - Account Management & Data Deletion",
+                lastUpdated: "Last Updated: November 6, 2025"
+            },
+            ar: {
+                pageTitle: "حذف الحساب",
+                pageSubtitle: "تطبيق تذكير الأدوية - إدارة الحساب وحذف البيانات",
+                lastUpdated: "آخر تحديث: 6 نوفمبر 2025"
+            },
+            es: {
+                pageTitle: "Eliminación de Cuenta",
+                pageSubtitle: "Aplicación de Recordatorio de Medicamentos - Gestión de Cuenta y Eliminación de Datos",
+                lastUpdated: "Última Actualización: 6 de Noviembre de 2025"
+            },
+            fr: {
+                pageTitle: "Suppression de Compte",
+                pageSubtitle: "Application de Rappel de Médicaments - Gestion de Compte et Suppression de Données",
+                lastUpdated: "Dernière Mise à Jour: 6 Novembre 2025"
+            }
+        };
+        
+        function changeLanguage() {
+            const selectedLang = document.getElementById('languageSelect').value;
+            
+            // Hide all content
+            document.querySelectorAll('.content').forEach(content => {
+                content.style.display = 'none';
+            });
+            
+            // Show selected language content
+            document.getElementById('content-' + selectedLang).style.display = 'block';
+            
+            // Update page text
+            const data = languageData[selectedLang];
+            document.getElementById('pageTitle').textContent = data.pageTitle;
+            document.getElementById('pageSubtitle').textContent = data.pageSubtitle;
+            document.getElementById('lastUpdated').textContent = data.lastUpdated;
+            
+            // Update direction for RTL languages
+            const html = document.documentElement;
+            if (selectedLang === 'ar') {
+                html.setAttribute('dir', 'rtl');
+                html.setAttribute('lang', 'ar');
+            } else {
+                html.setAttribute('dir', 'ltr');
+                html.setAttribute('lang', selectedLang);
+            }
+            
+            // Save preference
+            localStorage.setItem('preferredLanguage', selectedLang);
+        }
+        
+        // Load saved language preference
+        window.onload = function() {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+            document.getElementById('languageSelect').value = savedLang;
+            changeLanguage();
+        };
+    </script>
+</body>
+</html>

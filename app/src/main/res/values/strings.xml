@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">تذكير الأدوية - النسخة المتقدمة</string>
+    <string name="app_version">2.0.0</string>
+    <string name="app_description">تطبيق تذكير الأدوية المتقدم مع الذكاء الاصطناعي ومزامنة العائلة</string>
+    
+    <!-- Navigation -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_medications">الأدوية</string>
+    <string name="nav_health">الصحة</string>
+    <string name="nav_reports">التقارير</string>
+    <string name="nav_settings">الإعدادات</string>
+    
+    <!-- Main Menu -->
+    <string name="menu_add_medication">إضافة دواء</string>
+    <string name="menu_health_metrics">مؤشرات الصحة</string>
+    <string name="menu_reports">التقارير</string>
+    <string name="menu_settings">الإعدادات</string>
+    <string name="menu_purchase">شراء النسخة المدفوعة</string>
+    <string name="menu_logout">تسجيل الخروج</string>
+    
+    <!-- Login -->
+    <string name="login_title">مرحباً بك في تطبيق تذكير الأدوية</string>
+    <string name="login_subtitle">سجل دخولك لمتابعة أدويتك وحفظ بياناتك</string>
+    <string name="login_google">تسجيل الدخول عبر جوجل</string>
+    <string name="login_continue_as_guest">متابعة كضيف</string>
+    
+    <!-- Medication -->
+    <string name="medication_name">اسم الدواء</string>
+    <string name="medication_type">نوع الدواء</string>
+    <string name="medication_dosage">الجرعة</string>
+    <string name="medication_instructions">التعليمات</string>
+    <string name="medication_start_date">تاريخ البداية</string>
+    <string name="medication_end_date">تاريخ النهاية</string>
+    <string name="medication_duration">مدة العلاج</string>
+    
+    <!-- Reminder Types -->
+    <string name="reminder_daily">يومي</string>
+    <string name="reminder_weekly">أسبوعي</string>
+    <string name="reminder_monthly">شهري</string>
+    <string name="reminder_custom">من تاريخ إلى تاريخ</string>
+    
+    <!-- Daily Options -->
+    <string name="daily_once">مرة واحدة يومياً</string>
+    <string name="daily_twice">مرتان يومياً</string>
+    <string name="daily_three_times">ثلاث مرات يومياً</string>
+    <string name="daily_four_times">أربع مرات يومياً</string>
+    <string name="daily_custom">مخصص</string>
+    
+    <!-- Time Settings -->
+    <string name="time_morning">صباحاً</string>
+    <string name="time_evening">مساءً</string>
+    <string name="time_night">ليلاً</string>
+    <string name="time_noon">ظهيرة</string>
+    
+    <!-- Actions -->
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_share">مشاركة</string>
+    <string name="action_print">طباعة</string>
+    
+    <!-- Health Metrics -->
+    <string name="health_weight">الوزن</string>
+    <string name="health_pressure">ضغط الدم</string>
+    <string name="health_glucose">السكر</string>
+    <string name="health_temperature">درجة الحرارة</string>
+    <string name="health_pulse">النبض</string>
+    
+    <!-- Units -->
+    <string name="unit_kg">كغ</string>
+    <string name="unit_mmHg">مم زئبق</string>
+    <string name="unit_mgdl">مغ/دل</string>
+    <string name="unit_celsius">°م</string>
+    <string name="unit_bpm">نبضة/دقيقة</string>
+    
+    <!-- Reports -->
+    <string name="report_title">تقرير شامل</string>
+    <string name="report_generating">جاري إنشاء التقرير...</string>
+    <string name="report_success">تم إنشاء التقرير بنجاح</string>
+    <string name="report_error">خطأ في إنشاء التقرير</string>
+    
+    <!-- Settings -->
+    <string name="settings_premium">النسخة المدفوعة</string>
+    <string name="settings_notifications">الإشعارات</string>
+    <string name="settings_sound">الأصوات</string>
+    <string name="settings_vibration">الاهتزاز</string>
+    <string name="settings_reminder_sound">صوت التذكير</string>
+    <string name="settings_auto_start">بدء تلقائي</string>
+    
+    <!-- Purchase -->
+    <string name="purchase_title">النسخة المدفوعة</string>
+    <string name="purchase_benefits">المميزات</string>
+    <string name="purchase_no_ads">بدون إعلانات</string>
+    <string name="purchase_premium_features">مميزات إضافية</string>
+    <string name="purchase_price">السعر</string>
+    <string name="purchase_buy">شراء الآن</string>
+    <string name="purchase_restored">تم الاستعادة</string>
+    
+    <!-- Messages -->
+    <string name="msg_success">تم بنجاح</string>
+    <string name="msg_error">خطأ</string>
+    <string name="msg_loading">جاري التحميل...</string>
+    <string name="msg_no_data">لا توجد بيانات</string>
+    <string name="msg_confirm_delete">هل أنت متأكد من الحذف؟</string>
+    <string name="msg_medication_added">تم إضافة الدواء بنجاح</string>
+    <string name="msg_medication_updated">تم تحديث الدواء بنجاح</string>
+    <string name="msg_medication_deleted">تم حذف الدواء بنجاح</string>
+    
+    <!-- AdMob -->
+    <string name="ad_interstitial_unit_id">ca-app-pub-xxxxxxxxxxxxxxxx/xxxxxxxxxx</string>
+    <string name="ad_banner_unit_id">ca-app-pub-xxxxxxxxxxxxxxxx/xxxxxxxxxx</string>
+    <string name="ad_reward_unit_id">ca-app-pub-xxxxxxxxxxxxxxxx/xxxxxxxxxx</string>
+    
+    <!-- Permissions -->
+    <string name="perm_camera">يتطلب التطبيق صلاحية الكاميرا لأخذ صور الأدوية</string>
+    <string name="perm_notifications">يتطلب التطبيق صلاحية الإشعارات لعرض التذكيرات</string>
+    <string name="perm_storage">يتطلب التطبيق صلاحية التخزين لحفظ التقارير</string>
+    
+    <!-- Time -->
+    <string name="time_format">hh:mm a</string>
+    <string name="date_format">dd/MM/yyyy</string>
+    <string name="datetime_format">dd/MM/yyyy hh:mm a</string>
+    
+    <!-- Error Messages -->
+    <string name="error_network">خطأ في الاتصال بالشبكة</string>
+    <string name="error_login">خطأ في تسجيل الدخول</string>
+    <string name="error_save">خطأ في الحفظ</string>
+    <string name="error_permission">يرجى منح الصلاحيات المطلوبة</string>
+    
+    <!-- Empty States -->
+    <string name="empty_medications">لم تقم بإضافة أي أدوية بعد\nابدأ بإضافة دواءك الأول</string>
+    <string name="empty_health_data">لم تقم بتسجيل أي قياسات صحية بعد</string>
+    <string name="empty_reports">لا توجد تقارير</string>
+    
+    <!-- Reminder Messages -->
+    <string name="reminder_title">تذكير بتناول الدواء</string>
+    <string name="reminder_message">حان وقت تناول %s\nالجرعة: %s</string>
+    <string name="reminder_action">تناولت الدواء</string>
+    <string name="reminder_snooze">تأجيل 15 دقيقة</string>
+    
+    <!-- Success Rate -->
+    <string name="success_rate">معدل الالتزام</string>
+    <string name="success_percentage">%1$s%%</string>
+    
+    <!-- Habit Building -->
+    <string name="habit_title">بناء العادات</string>
+    <string name="habit_days_completed">عدد الأيام المكتملة</string>
+    <string name="habit_streak">السلسلة المتتالية</string>
+    <string name="habit_best_streak">أفضل سلسلة</string>
+
+    <!-- Account Management -->
+    <string name="account_management_title">Account Management</string>
+    <string name="account_type_premium">Premium Account</string>
+    <string name="account_type_guest">Guest Account</string>
+    <string name="account_type_family">Family Account</string>
+    <string name="registration_date">Registration Date</string>
+    <string name="member_since">Member since %1$s</string>
+    
+    <!-- Account Actions -->
+    <string name="account_management_actions">Account Actions</string>
+    <string name="export_data">Export Data</string>
+    <string name="change_password">Change Password</string>
+    <string name="privacy_settings">Privacy Settings</string>
+    
+    <!-- Account Deletion -->
+    <string name="delete_account_section_title">Delete Account</string>
+    <string name="delete_account_warning">Warning: Deleting your account will result in permanent loss of all your data and reminders. This action cannot be undone.</string>
+    <string name="account_deletion_requested">Account deletion requested</string>
+    <string name="deletion_countdown">%1$d days remaining until permanent deletion</string>
+    <string name="deletion_hours_remaining">%1$d hours and %2$d minutes remaining</string>
+    <string name="request_account_deletion">Request Account Deletion</string>
+    <string name="restore_account">Restore Account</string>
+    
+    <!-- Support -->
+    <string name="support_section_title">Support & Help</string>
+    <string name="contact_support">Contact Support</string>
+    <string name="view_app_guide">View App Guide</string>
+    
+    <!-- Dialog Messages -->
+    <string name="confirm_delete_title">Confirm Account Deletion</string>
+    <string name="confirm_delete_message">Are you sure you want to delete your account? All your data and reminders will be permanently deleted.</string>
+    <string name="confirm_delete_dangerous">DANGER WARNING: This action cannot be undone. All your data, reminders, and account-related files will be deleted.</string>
+    <string name="delete_confirmation_message">Your account deletion has been requested. You have 30 days to restore your account. After this period, all your data will be permanently deleted.</string>
+    <string name="restore_confirmation_message">Your account has been successfully restored. You are no longer in the deletion period.</string>
+    <string name="data_export_success">Your data has been successfully exported to Downloads folder</string>
+    <string name="password_change_success">Password changed successfully</string>
+    <string name="generic_error">An error occurred. Please try again.</string>
+    <string name="network_error">Network connection error. Please check your internet connection.</string>
+    
+    <!-- Loading States -->
+    <string name="loading">Loading...</string>
+    <string name="processing">Processing...</string>
+    <string name="deleting_account">Deleting account...</string>
+    <string name="restoring_account">Restoring account...</string>
+    <string name="exporting_data">Exporting data...</string>
+    <string name="changing_password">Changing password...</string>
+    
+    <!-- Error Messages -->
+    <string name="account_not_found">Account not found</string>
+    <string name="invalid_email">Invalid email address</string>
+    <string name="weak_password">Password is too weak</string>
+    <string name="password_mismatch">Passwords do not match</string>
+    <string name="operation_failed">Operation failed</string>
+    <string name="deletion_already_requested">Account deletion already requested</string>
+    <string name="restoration_failed">Account restoration failed</string>
+    <string name="export_failed">Data export failed</string>
+    
+    <!-- Success Messages -->
+    <string name="deletion_requested">Account deletion requested successfully</string>
+    <string name="account_restored">Account restored successfully</string>
+    <string name="operation_completed">Operation completed successfully</string>
+    <string name="settings_updated">Settings updated successfully</string>
+    
+    <!-- Status Messages -->
+    <string name="status_active">Active</string>
+    <string name="status_pending_deletion">Pending Deletion</string>
+    <string name="status_expired">Expired</string>
+    <string name="status_restored">Restored</string>
+    
+    <!-- Actions -->
+    <string name="confirm">Confirm</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="close">Close</string>
+    <string name="retry">Retry</string>
+    <string name="done">Done</string>
+    <string name="continue_text">Continue</string>
+    
+    <!-- Notifications -->
+    <string name="notification_account_deletion_30">Your account deletion has been requested. You have 30 days to restore your account.</string>
+    <string name="notification_account_deletion_15">15 days remaining for account deletion. You can restore your account now.</string>
+    <string name="notification_account_deletion_7">7 days remaining for account deletion. Your data has already been deleted.</string>
+    <string name="notification_account_deletion_final">Your account has been permanently deleted. All your data and reminders are no longer available.</string>
+    <string name="notification_account_restored">Your account has been successfully restored.</string>
+    
+    <!-- Additional Strings -->
+    <string name="account_info">Account Information</string>
+    <string name="security_settings">Security Settings</string>
+    <string name="data_management">Data Management</string>
+    <string name="account_health">Account Health</string>
+    <string name="data_privacy">Data Privacy</string>
+    <string name="backup_settings">Backup Settings</string>
+</resources>

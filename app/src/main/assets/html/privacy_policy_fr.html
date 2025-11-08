@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politique de Confidentialité - Application Rappel de Médicaments</title>
+    
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --primary-color: #007bff;
+            --secondary-color: #6f42c1;
+            --accent-color: #20c997;
+            --error-color: #dc3545;
+            --warning-color: #ffc107;
+            --border-color: #dee2e6;
+            --card-bg: #ffffff;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --font-main: 'Roboto', 'Arial', sans-serif;
+            --spacing-xs: 8px;
+            --spacing-sm: 12px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --primary-color: #4dabf7;
+            --secondary-color: #9775fa;
+            --accent-color: #63e6be;
+            --error-color: #ff6b6b;
+            --warning-color: #ffd43b;
+            --border-color: #495057;
+            --card-bg: #2d2d2d;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            line-height: 1.7;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: var(--transition);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: var(--spacing-md);
+        }
+        
+        .header {
+            text-align: center;
+            padding: var(--spacing-xl) var(--spacing-md);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius-lg);
+            margin-bottom: var(--spacing-xl);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="privacy" patternUnits="userSpaceOnUse" width="100" height="100"><rect x="10" y="10" width="2" height="2" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23privacy)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content-section {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .content-section h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .section-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+        
+        .content-section p {
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.8;
+        }
+        
+        .content-section ul, .content-section ol {
+            padding-left: var(--spacing-lg);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .content-section li {
+            margin-bottom: var(--spacing-xs);
+            line-height: 1.7;
+        }
+        
+        .important-note {
+            background: var(--warning-color);
+            color: #856404;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--warning-color);
+            margin: var(--spacing-md) 0;
+            font-weight: 500;
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: var(--spacing-md);
+            font-size: 1.3rem;
+        }
+        
+        .contact-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+        
+        .contact-item {
+            padding: var(--spacing-sm);
+            background: rgba(255,255,255,0.1);
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(10px);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: var(--spacing-xl) var(--spacing-md);
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            margin-top: var(--spacing-xl);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--spacing-sm);
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🔒 Politique de Confidentialité</h1>
+            <p>Notre engagement à protéger votre vie privée et sécuriser vos données médicales</p>
+        </header>
+
+        <div class="content-section">
+            <h2><span class="section-icon">📋</span> Aperçu</h2>
+            <p><strong>Dernière Mise à Jour:</strong> 6 Novembre 2025</p>
+            <p><strong>Version:</strong> 2.6.0</p>
+            <p>
+                Bienvenue dans l'<strong>Application Rappel de Médicaments</strong> ("Application"). Nous sommes engagés 
+                à protéger votre vie privée et assurer la sécurité de vos données médicales personnelles. Cette politique 
+                explique comment nous collectons, utilisons et protégeons vos informations personnelles.
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">📊</span> Données que Nous Collectons</h2>
+            
+            <h3>Informations Personnelles de Base:</h3>
+            <ul>
+                <li>Nom complet et adresse e-mail</li>
+                <li>Informations de contact (numéro de téléphone si fourni)</li>
+                <li>Date de naissance et âge</li>
+                <li>Informations de langue préférée</li>
+            </ul>
+
+            <h3>Données Médicales Sensibles:</h3>
+            <ul>
+                <li>Noms de médicaments et dosages</li>
+                <li>Horaires et programmation des médicaments</li>
+                <li>Conditions médicales et maladies chroniques</li>
+                <li>Enregistrements d'adhérence aux médicaments</li>
+                <li>Interactions avec les membres de la famille (Version Premium)</li>
+            </ul>
+
+            <h3>Informations Techniques:</h3>
+            <ul>
+                <li>Informations sur l'appareil et le système d'exploitation</li>
+                <li>Adresse IP et localisation de l'appareil (si disponible)</li>
+                <li>Type de navigateur et paramètres de langue</li>
+                <li>Données d'utilisation et d'interaction avec l'application</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">🎯</span> Comment Nous Utilisons Vos Données</h2>
+            
+            <h3>Objectifs Principaux:</h3>
+            <ol>
+                <li><strong>Livraison de Services:</strong> Envoi de rappels fiables et suivi de votre adhérence</li>
+                <li><strong>Synchronisation Familiale:</strong> Partager les données avec les membres sélectionnés de la famille</li>
+                <li><strong>Amélioration Continue:</strong> Analyser l'utilisation de l'application pour améliorer l'expérience utilisateur</li>
+                <li><strong>Sécurité et Protection:</strong> Protéger vos comptes et prévenir l'utilisation non autorisée</li>
+                <li><strong>Communication:</strong> Envoyer des mises à jour importantes et notifications de service</li>
+            </ol>
+
+            <h3>Utilisations Supplémentaires (Version Premium):</h3>
+            <ul>
+                <li>Recommandations intelligentes avec IA pour un dosage optimal</li>
+                <li>Analyse avancée des données médicales</li>
+                <li>Synchronisation avec les appareils intelligents et wearables</li>
+                <li>Génération de rapports détaillés pour les médecins</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">🤝</span> Partage de Données avec des Tiers</h2>
+            
+            <div class="important-note">
+                <strong>Engagement Strict:</strong> Nous ne vendons, louons ou n'échangeons pas vos données personnelles 
+                avec des tiers à des fins de marketing.
+            </div>
+
+            <h3>Services avec lesquels Nous Nous Associons:</h3>
+            <ul>
+                <li><strong>Firebase (Google):</strong> Base de données sécurisée et gestion de l'authentification</li>
+                <li><strong>Firebase Analytics:</strong> Analyses d'utilisation anonymes</li>
+                <li><strong>Appareil Android:</strong> Notifications du système d'exploitation</li>
+                <li><strong>Google Wear OS:</strong> Intégration avec les appareils portables (optionnel)</li>
+            </ul>
+
+            <p><strong>Conditions de Partage de Données:</strong></p>
+            <ul>
+                <li>Tous les services respectent les normes de sécurité internationales</li>
+                <li>Les données transmises sont chiffrées sur des connexions sécurisées</li>
+                <li>Les contrats interdisent l'utilisation des données à toute autre fin</li>
+                <li>Suppression immédiate lorsque le service est discontinué</li>
+            </ul>
+        </div>
+
+        <div class="contact-info">
+            <h3>📞 Contactez-Nous sur la Confidentialité</h3>
+            <p>Si vous avez des questions sur cette politique de confidentialité:</p>
+            
+            <div class="contact-details">
+                <div class="contact-item">
+                    <strong>E-mail</strong><br>
+                    privacy@hppmedicationremimber.com
+                </div>
+                <div class="contact-item">
+                    <strong>Responsable de la Protection des Données</strong><br>
+                    dpo@hppmedicationremimber.com
+                </div>
+                <div class="contact-item">
+                    <strong>Réponse aux Plaintes</strong><br>
+                    legal@hppmedicationremimber.com
+                </div>
+            </div>
+            
+            <p style="margin-top: var(--spacing-md); font-size: 0.9rem; opacity: 0.8;">
+                Nous répondons à toutes les demandes de confidentialité dans un délai de 30 jours maximum
+            </p>
+        </div>
+
+        <footer class="footer">
+            <p><strong>Merci de faire confiance à notre application</strong></p>
+            <p>Protéger votre vie privée est notre priorité absolue</p>
+            <p>Version 2.6.0 - Politique de Confidentialité - Novembre 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+            if (e.matches) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+        });
+    </script>
+</body>
+</html>

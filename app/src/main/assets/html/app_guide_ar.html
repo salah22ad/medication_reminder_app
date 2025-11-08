@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل استخدام تطبيق تذكير الأدوية</title>
+    
+    <!-- CSS المتقدم مع دعم الوضعين -->
+    <style>
+        /* المتغيرات الأساسية للألوان */
+        :root {
+            /* الوضع الفاتح */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --primary-color: #007bff;
+            --secondary-color: #6f42c1;
+            --accent-color: #20c997;
+            --error-color: #dc3545;
+            --warning-color: #ffc107;
+            --border-color: #dee2e6;
+            --card-bg: #ffffff;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            
+            /* الخطوط */
+            --font-main: 'Cairo', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Roboto Slab', 'Georgia', serif;
+            
+            /* المسافات */
+            --spacing-xs: 8px;
+            --spacing-sm: 12px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            
+            /* الزوايا المدورة */
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            
+            /* الانتقالات */
+            --transition: all 0.3s ease;
+        }
+        
+        /* الوضع الداكن */
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --primary-color: #4dabf7;
+            --secondary-color: #9775fa;
+            --accent-color: #63e6be;
+            --error-color: #ff6b6b;
+            --warning-color: #ffd43b;
+            --border-color: #495057;
+            --card-bg: #2d2d2d;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        /* الإعدادات الأساسية */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: var(--transition);
+            direction: rtl;
+        }
+        
+        /* الحاوي الرئيسي */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: var(--spacing-md);
+        }
+        
+        /* رأس الصفحة */
+        .header {
+            text-align: center;
+            padding: var(--spacing-xl) var(--spacing-md);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius-lg);
+            margin-bottom: var(--spacing-xl);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="medical" patternUnits="userSpaceOnUse" width="100" height="100"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23medical)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* بطاقات المحتوى */
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+        
+        .feature-card h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: var(--spacing-sm) 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list li::before {
+            content: "✓";
+            background: var(--accent-color);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        /* قسم المميزات الأساسية */
+        .main-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        /* قسم المميزات المتقدمة */
+        .premium-features {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+        }
+        
+        .premium-features .feature-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        /* أزرار التنقل */
+        .action-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            margin: var(--spacing-xl) 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: var(--spacing-md) var(--spacing-lg);
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            transform: translateY(-1px);
+        }
+        
+        /* الإحصائيات */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: var(--spacing-md);
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: var(--spacing-xs);
+        }
+        
+        /* التذييل */
+        .footer {
+            text-align: center;
+            padding: var(--spacing-xl) var(--spacing-md);
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            margin-top: var(--spacing-xl);
+        }
+        
+        /* التدرجات والنصائح */
+        .tip-box {
+            background: var(--warning-color);
+            color: #856404;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--warning-color);
+            margin: var(--spacing-md) 0;
+        }
+        
+        /* التجاوب مع الهواتف */
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--spacing-sm);
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .main-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* تحسينات إضافية */
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            margin: var(--spacing-xl) 0;
+            border-radius: 1px;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, var(--accent-color) 0%, var(--accent-color) 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 0.2em;
+            background-position: 0 88%;
+            transition: background-size 0.25s ease-in;
+            padding: 0 4px;
+        }
+        
+        .highlight:hover {
+            background-size: 100% 88%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- رأس الصفحة -->
+        <header class="header">
+            <h1>💊 دليل استخدام التطبيق</h1>
+            <p>دليلك الشامل لاستخدام تطبيق تذكير الأدوية بأفضل طريقة</p>
+        </header>
+
+        <!-- الإحصائيات -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-number">1M+</span>
+                <div class="stat-label">مستخدم نشط</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">98%</span>
+                <div class="stat-label">معدل الرضا</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">24/7</span>
+                <div class="stat-label">متوفر دائماً</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">4</span>
+                <div class="stat-label">لغات مدعومة</div>
+            </div>
+        </div>
+
+        <!-- المميزات الأساسية -->
+        <section class="main-features">
+            <div class="feature-card">
+                <h2><span class="feature-icon">🕐</span> إدارة التذكيرات</h2>
+                <ul class="feature-list">
+                    <li>إنشاء تذكيرات مخصصة متعددة الأوقات يومياً</li>
+                    <li>جدولة أسبوعية مع أوقات مخصصة لكل يوم</li>
+                    <li>تذكيرات ذكية متقدمة مع الذكاء الاصطناعي</li>
+                    <li>إشعارات موثوقة مضمونة الوصول</li>
+                    <li>تذكيرات متقدمة مع تأثيرات صوتية وبصرية</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h2><span class="feature-icon">👥</span> إدارة العائلة</h2>
+                <ul class="feature-list">
+                    <li>إضافة أفراد العائلة كمشرفين</li>
+                    <li>مزامنة فورية للحالات الطبية</li>
+                    <li>تتبع الالتزام بدقة عالية</li>
+                    <li>تقارير مشتركة لعائلة المحبين</li>
+                    <li>إشعارات جماعية ذكية</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h2><span class="feature-icon">🌙</span> الأوضاع المتقدمة</h2>
+                <ul class="feature-list">
+                    <li>تبديل تلقائي بين الوضع الفاتح والداكن</li>
+                    <li>تخصيص كامل لشخصية الألوان</li>
+                    <li>حفظ تلقائي للتفضيلات</li>
+                    <li>تدعم الوضع الليلي للراحة</li>
+                    <li>تصميم متجاوب لجميع الشاشات</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h2><span class="feature-icon">🌍</span> اللغات الدولية</h2>
+                <ul class="feature-list">
+                    <li>دعم كامل للعربية مع اتجاه RTL</li>
+                    <li>تعرف تلقائي على لغة الهاتف</li>
+                    <li>ترجمة فورية للواجهة</li>
+                    <li>تشكيل كامل للغة العربية</li>
+                    <li>4 لغات أساسية: عربي، إنجليزي، إسباني، فرنسي</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- المميزات المتقدمة (النسخة المميزة) -->
+        <section class="premium-features">
+            <h2 style="text-align: center; margin-bottom: var(--spacing-xl); font-size: 2rem;">
+                ⭐ المميزات المتقدمة (النسخة المميزة)
+            </h2>
+            
+            <div class="main-features">
+                <div class="feature-card">
+                    <h2><span class="feature-icon">🤖</span> الذكاء الاصطناعي</h2>
+                    <ul class="feature-list">
+                        <li>توصيات ذكية للتوقيت الأمثل</li>
+                        <li>تحليل أنماط الدواء والتكرار</li>
+                        <li>تنبيهات ذكية للحالات الطبية</li>
+                        <li>اقتراحات تحسين الجرعات</li>
+                        <li>تحليل البيانات الطبية الشخصية</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h2><span class="feature-icon">⌚</span> تكامل الساعة الذكية</h2>
+                    <ul class="feature-list">
+                        <li>إشعارات مباشرة على الساعة</li>
+                        <li>تحكم كامل من ساعة اليد</li>
+                        <li>مزامنة مع Google Fit</li>
+                        <li>مؤشرات صحية متقدمة</li>
+                        <li>تصميم مصمم للساعات الذكية</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h2><span class="feature-icon">📊</span> التقارير والتحليلات</h2>
+                    <ul class="feature-list">
+                        <li>تقارير مفصلة أسبوعية وشهرية</li>
+                        <li>رسوم بيانية تفاعلية</li>
+                        <li>تحليل الالتزام والدقة</li>
+                        <li>تصدير البيانات بصيغ متعددة</li>
+                        <li>مشاركة مع الأطباء</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h2><span class="feature-icon">🔒</span> الأمان والخصوصية</h2>
+                    <ul class="feature-list">
+                        <li>تشفير متقدم للبيانات الطبية</li>
+                        <li>حماية بالتحقق بخطوتين</li>
+                        <li>صلاحيات متقدمة للعائلة</li>
+                        <li>حذف كامل للحساب والبيانات</li>
+                        <li>تقييمات أمنية عالية</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- دليل الاستخدام المفصل -->
+        <section>
+            <div class="feature-card">
+                <h2><span class="feature-icon">📱</span> كيفية البدء</h2>
+                <ol style="padding-right: var(--spacing-lg); line-height: 1.8;">
+                    <li><strong>تسجيل الدخول:</strong> يمكنك البدء كضيف أو تسجيل الدخول بحسابك</li>
+                    <li><strong>إضافة دواء:</strong> اضغط على زر "+" واختر نوع الدواء</li>
+                    <li><strong>تحديد الأوقات:</strong> اختر الأوقات المفضلة للتذكير</li>
+                    <li><strong>تفعيل الإشعارات:</strong> تأكد من تفعيل إشعارات التطبيق</li>
+                    <li><strong>متابعة الأطفال:</strong> أضف أفراد العائلة للمراقبة</li>
+                </ol>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 نصيحة:</strong> استخدم المزامنة العائلية لمتابعة用药 الأطفال والعجزة بسهولة.
+            </div>
+
+            <div class="feature-card">
+                <h2><span class="feature-icon">⚙️</span> إعدادات متقدمة</h2>
+                <ul class="feature-list">
+                    <li><strong>تخصيص التنبيهات:</strong> اختر الأوقات والموسيقى المفضلة</li>
+                    <li><strong>تفعيل المزامنة:</strong> شارك البيانات مع أفراد العائلة</li>
+                    <li><strong>إدارة السعة:</strong> فضل في الـ Google Drive للتحزيم</li>
+                    <li><strong>دعم الساعة الذكية:</strong> التوصيل مع Android Wear</li>
+                    <li><strong>النسخ الاحتياطي:</strong> حافظ على سلامة بياناتك</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- أزرار العمل -->
+        <div class="action-buttons">
+            <a href="terms_of_use_ar.html" class="btn btn-primary">📄 شروط الاستخدام</a>
+            <a href="privacy_policy_ar.html" class="btn btn-primary">🔒 سياسة الخصوصية</a>
+            <a href="account_deletion_ar.html" class="btn btn-primary">🗑️ حذف الحساب</a>
+        </div>
+
+        <!-- تذييل -->
+        <footer class="footer">
+            <p><strong>تطبيق تذكير الأدوية</strong></p>
+            <p>نصنع صحة أفضل من خلال التكنولوجيا المتقدمة</p>
+            <p>الإصدار 2.6.0 - مراجعة نوفمبر 2025</p>
+        </footer>
+    </div>
+
+    <!-- سكريبت JavaScript للتحسينات -->
+    <script>
+        // كشف تلقائي للوضع الداكن
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        
+        // الاستماع لتغيير نظام الألوان
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+            if (e.matches) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+        });
+
+        // تحسين التمرير السلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // تحسينات الأداء
+        window.addEventListener('load', function() {
+            // تحسين عرض الصور
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.loading = 'lazy';
+            });
+        });
+    </script>
+</body>
+</html>

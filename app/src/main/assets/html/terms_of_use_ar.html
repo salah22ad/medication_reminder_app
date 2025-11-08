@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شروط الاستخدام - تطبيق تذكير الأدوية</title>
+    
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --primary-color: #007bff;
+            --secondary-color: #6f42c1;
+            --accent-color: #20c997;
+            --error-color: #dc3545;
+            --warning-color: #ffc107;
+            --border-color: #dee2e6;
+            --card-bg: #ffffff;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --font-main: 'Cairo', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            --spacing-xs: 8px;
+            --spacing-sm: 12px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --primary-color: #4dabf7;
+            --secondary-color: #9775fa;
+            --accent-color: #63e6be;
+            --error-color: #ff6b6b;
+            --warning-color: #ffd43b;
+            --border-color: #495057;
+            --card-bg: #2d2d2d;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            line-height: 1.7;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: var(--transition);
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: var(--spacing-md);
+        }
+        
+        .header {
+            text-align: center;
+            padding: var(--spacing-xl) var(--spacing-md);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius-lg);
+            margin-bottom: var(--spacing-xl);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="legal" patternUnits="userSpaceOnUse" width="100" height="100"><path d="M20,20 L80,20 L80,80 L20,80 Z" fill="none" stroke="white" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23legal)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content-section {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .content-section h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .section-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+        
+        .content-section p {
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.8;
+        }
+        
+        .content-section ul, .content-section ol {
+            padding-right: var(--spacing-lg);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .content-section li {
+            margin-bottom: var(--spacing-xs);
+            line-height: 1.7;
+        }
+        
+        .warning-box {
+            background: var(--error-color);
+            color: white;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            margin: var(--spacing-md) 0;
+            font-weight: 500;
+        }
+        
+        .info-box {
+            background: var(--warning-color);
+            color: #856404;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--warning-color);
+            margin: var(--spacing-md) 0;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, var(--accent-color) 0%, var(--accent-color) 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 0.2em;
+            background-position: 0 88%;
+            transition: background-size 0.25s ease-in;
+            padding: 0 4px;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: var(--spacing-xl) var(--spacing-md);
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            margin-top: var(--spacing-xl);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--spacing-sm);
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📋 شروط الاستخدام</h1>
+            <p>شروط استخدام خدمة تذكير الأدوية الرقمية</p>
+        </header>
+
+        <div class="content-section">
+            <h2><span class="section-icon">📝</span> المعلومات الأساسية</h2>
+            <p><strong>تاريخ آخر تحديث:</strong> 6 نوفمبر 2025</p>
+            <p><strong>النسخة:</strong> 2.6.0</p>
+            <p>
+                مرحباً بك في تطبيق <strong>تذكير الأدوية</strong>. هذه الشروط والأحكام ("الشروط") تحكم استخدامك 
+                لخدمة تذكير الأدوية ("الخدمة"). باستخدامك للتطبيق، فأنت توافق على الالتزام بهذه الشروط.
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">✅</span> قبول الشروط</h2>
+            
+            <div class="info-box">
+                <strong>تنبيه:</strong> باستخدامك للتطبيق، فإنك توافق على جميع هذه الشروط والأحكام. 
+                إذا كنت لا توافق على أي من هذه الشروط، يرجى عدم استخدام التطبيق.
+            </div>
+            
+            <p>يعتبر استخدامك للتطبيق موافقة على:</p>
+            <ul>
+                <li>هذه الشروط والأحكام</li>
+                <li><a href="privacy_policy_ar.html" class="highlight">سياسة الخصوصية</a></li>
+                <li>سياسة الاستخدام المقبول</li>
+                <li>سياسة المحتوى والرومينغ</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">👤</span> حساب المستخدم والمسؤوليات</h2>
+            
+            <h3>متطلبات الحساب:</h3>
+            <ul>
+                <li>عمر 18 سنة أو أكثر، أو موافقة الوالدين للأطفال</li>
+                <li>تقديم معلومات صحيحة وكاملة</li>
+                <li>عدم مشاركة معلومات الدخول مع أطراف أخرى</li>
+                <li>إشعار فوري عن أي مخالفة أمنية</li>
+            </ul>
+
+            <h3>مسؤوليات المستخدم:</h3>
+            <ul>
+                <li><strong>المعلومات الطبية:</strong> ضمان دقة جميع المعلومات التي يتم إدخالها</li>
+                <li><strong>الاستخدام الشخصي:</strong> عدم استخدام الخدمة لأغراض تجارية غير مشروعة</li>
+                <li><strong>الامتثال القانوني:</strong> الالتزام بجميع القوانين المحلية والدولية</li>
+                <li><strong>سلامة البيانات:</strong> عدم إدخال معلومات خاطئة أو مضللة</li>
+            </ul>
+
+            <div class="warning-box">
+                <strong>تنبيه:</strong> أنت مسؤول عن جميع الأنشطة التي تحدث تحت حسابك. 
+                في حالة الاشتباه في اختراق حسابك، يجب تغيير كلمة المرور فوراً وإبلاغ فريق الدعم.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">⚖️</span> الإخلاء من المسؤولية</h2>
+            
+            <div class="warning-box">
+                <strong>إخلاء من المسؤولية الطبي:</strong> هذا التطبيق مخصص فقط للتذكير والمساعدة في إدارة الأدوية. 
+                <strong>لا بديل عن الاستشارة الطبية المتخصصة.</strong>
+            </div>
+            
+            <h3>حدود الاستخدام الطبي:</h3>
+            <ul>
+                <li><strong>التذكير فقط:</strong> التطبيق يعتمد على المعلومات المقدمة منك</li>
+                <li><strong>لا توصيات طبية:</strong> التطبيق لا يقدم نصائح أو توصيات طبية</li>
+                <li><strong>القرار الطبي:</strong> القرار النهائي للعلاج يعود للطبيب المعالج</li>
+                <li><strong>الطوارئ:</strong> في حالات الطوارئ، اتصل بالطبيب أو الطوارئ فوراً</li>
+            </ul>
+
+            <h3>شروط الاستخدام:</h3>
+            <ul>
+                <li>استخدام الخدمة على مسؤوليتك الشخصية</li>
+                <li>فقدان البيانات بسبب مشاكل تقنية</li>
+                <li>انقطاع الخدمة أو الصيانة</li>
+                <li>عدم توفر التطبيق في جميع الأوقات</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">💰</span> الخدمات والمدفوعات</h2>
+            
+            <h3>الخدمات المجانية:</h3>
+            <ul>
+                <li>إنشاء تذكيرات أساسية (حتى 3 أدوية)</li>
+                <li>إشعارات يومية بسيطة</li>
+                <li>تخزين محلي للبيانات</li>
+                <li>دعم أساسي للتطبيق</li>
+            </ul>
+
+            <h3>الخدمات المدفوعة (المميزة):</h3>
+            <ul>
+                <li>عدد غير محدود من الأدوية</li>
+                <li>مزامنة العائلة وساعة اليد الذكية</li>
+                <li>تقارير متقدمة وتوصيات ذكية</li>
+                <li>دعم متقدم ونقل البيانات</li>
+            </ul>
+
+            <h3>سياسة الدفع:</h3>
+            <ul>
+                <li>الاشتراك شهري أو سنوي (حسب الاختيار)</li>
+                <li>الاشتراكات تجدد تلقائياً</li>
+                <li>إمكانية إلغاء الاشتراك في أي وقت</li>
+                <li>استرداد في حالة عدم الرضا (خلال 14 يوم)</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">🔒</span> الأمان والخصوصية</h2>
+            
+            <h3>التزامات الأمان:</h3>
+            <ul>
+                <li><strong>تشفير البيانات:</strong> استخدام تشفير AES-256 للبيانات الحساسة</li>
+                <li><strong>لا مشاركة طبية:</strong> عدم مشاركة بياناتك مع أطراف ثالثة بدون إذن</li>
+                <li><strong>سجلات الأمان:</strong> حفظ سجلات الوصول لأنشطة مشبوهة</li>
+                <li><strong>حذف الحساب:</strong> حذف كامل للبيانات عند طلب الحساب</li>
+            </ul>
+
+            <h3>حماية البيانات:</h3>
+            <ul>
+                <li>جميع البيانات محمية في خوادم آمنة</li>
+                <li>الوصول مقيد للجنة الأمان المعتمدة</li>
+                <li>فحوصات أمنية دورية لحماية الثغرات</li>
+                <li>في حالة اختراق، إشعار فوري خلال 72 ساعة</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">📋</span> حقوق الملكية الفكرية</h2>
+            
+            <h3>ملكية التطبيق:</h3>
+            <ul>
+                <li>التطبيق مملوك لشركة تذكير الأدوية (HPP)</li>
+                <li>حماية جميع حقوق الطبع والنشر</li>
+                <li>علامات تجارية وأسماء مملوكة للآخرين</li>
+                <li>عدم استخدام المحتوى بدون إذن</li>
+            </ul>
+
+            <h3>قيود الاستخدام:</h3>
+            <ul>
+                <li>عدم نسخ أو توزيع التطبيق</li>
+                <li>عدم محاولة اختراق أو تعديل الكود</li>
+                <li>عدم استخدام المتاجر للتنزيل غير المشروع</li>
+                <li>احترام حقوق الملكية الفكرية للأطراف الثالثة</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">⚖️</span> النزاعات وحلها</h2>
+            
+            <h3>الاختصاص القانوني:</h3>
+            <ul>
+                <li>تخضع جميع النزاعات لقوانين [البلد المنشأ]</li>
+                <li>محاكم [المدينة] مختصة بحل النزاعات</li>
+                <li>تطبق قوانين حماية المستهلك المحلية</li>
+            </ul>
+
+            <h3>عملية حل النزاعات:</h3>
+            <ol>
+                <li><strong>التفاوض المباشر:</strong> محاولة حل النزاع بالحوار</li>
+                <li><strong>التوسط:</strong> طلب التوسط من طرف محايد</li>
+                <li><strong>التحكيم:</strong> التحكيم الملزم حسب القانون</li>
+                <li><strong>المحاكم:</strong> اللجوء للمحاكم إذا فشلت الطرق الأخرى</li>
+            </ol>
+
+            <div class="info-box">
+                <strong>ملاحظة:</strong>,我们 ملتزمون بحل جميع النزاعات بسرعة وبطريقة عادلة. 
+                نرجو التواصل مع فريق الدعم قبل التصعيد.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">🔄</span> تعديل الشروط</h2>
+            
+            <p>نحتفظ بالحق في تعديل هذه الشروط في أي وقت. عند حدوث تغييرات جوهرية:</p>
+            
+            <ul>
+                <li>إشعار مسبق قبل 30 يوم من دخول التعديلات حيز التنفيذ</li>
+                <li>إشعار عبر التطبيق والبريد الإلكتروني</li>
+                <li>مهلة زمنية للاعتراض أو الإلغاء</li>
+                <li>الاستمرار في الاستخدام يعني القبول</li>
+            </ul>
+
+            <h3>شروط الإشعار:</h3>
+            <ul>
+                <li>نشر في صفحة "آخر التحديثات"</li>
+                <li>إشعار فوري في الصفحة الرئيسية للتطبيق</li>
+                <li>نسخة من الشروط المحدثة متاحة دائماً</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">📞</span> التواصل والدعم</h2>
+            
+            <p>للاستفسارات أو الشكاوى المتعلقة بهذه الشروط:</p>
+            
+            <div style="background: linear-gradient(135deg, var(--secondary-color), var(--primary-color)); color: white; padding: var(--spacing-lg); border-radius: var(--border-radius-lg); text-align: center;">
+                <h3>معلومات التواصل</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li><strong>البريد الإلكتروني:</strong> legal@hppmedicationremimber.com</li>
+                    <li><strong>دعم العملاء:</strong> support@hppmedicationremimber.com</li>
+                    <li><strong>ساعات العمل:</strong> 24/7 عبر البريد الإلكتروني</li>
+                    <li><strong>أوقات الرد:</strong> خلال 24-48 ساعة عمل</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>شكراً لاستخدام تطبيقنا</strong></p>
+            <p>التزامنا راضاك وأمانك معلوماتك الطبية</p>
+            <p>الإصدار 2.6.0 - شروط الاستخدام - نوفمبر 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+            if (e.matches) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+        });
+    </script>
+</body>
+</html>

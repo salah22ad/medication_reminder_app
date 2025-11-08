@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Account Management -->
+    <string name="account_management_title">Gestion du Compte</string>
+    <string name="account_type_premium">Compte Premium</string>
+    <string name="account_type_guest">Compte Invité</string>
+    <string name="account_type_family">Compte Famille</string>
+    <string name="registration_date">Date d\'inscription</string>
+    <string name="member_since">Membre depuis %1$s</string>
+    
+    <!-- Account Actions -->
+    <string name="account_management_actions">Actions du Compte</string>
+    <string name="export_data">Exporter les Données</string>
+    <string name="change_password">Changer le Mot de Passe</string>
+    <string name="privacy_settings">Paramètres de Confidentialité</string>
+    
+    <!-- Account Deletion -->
+    <string name="delete_account_section_title">Supprimer le Compte</string>
+    <string name="delete_account_warning">Avertissement : La suppression de votre compte entraînera la perte permanente de toutes vos données et rappels. Cette action ne peut pas être annulée.</string>
+    <string name="account_deletion_requested">Suppression de compte demandée</string>
+    <string name="deletion_countdown">%1$d jours restants avant la suppression permanente</string>
+    <string name="deletion_hours_remaining">%1$d heures et %2$d minutes restantes</string>
+    <string name="request_account_deletion">Demander la Suppression du Compte</string>
+    <string name="restore_account">Restaurer le Compte</string>
+    
+    <!-- Support -->
+    <string name="support_section_title">Support et Aide</string>
+    <string name="contact_support">Contacter le Support</string>
+    <string name="view_app_guide">Voir le Guide de l\'Application</string>
+    
+    <!-- Dialog Messages -->
+    <string name="confirm_delete_title">Confirmer la Suppression du Compte</string>
+    <string name="confirm_delete_message">Êtes-vous sûr de vouloir supprimer votre compte ? Toutes vos données et rappels seront définitivement supprimés.</string>
+    <string name="confirm_delete_dangerous">AVERTISSEMENT DANGER : Cette action ne peut pas être annulée. Toutes vos données, rappels et fichiers liés au compte seront supprimés.</string>
+    <string name="delete_confirmation_message">La suppression de votre compte a été demandée. Vous avez 30 jours pour restaurer votre compte. Après cette période, toutes vos données seront définitivement supprimées.</string>
+    <string name="restore_confirmation_message">Votre compte a été restauré avec succès. Vous n\'êtes plus en période de suppression.</string>
+    <string name="data_export_success">Vos données ont été exportées avec succès vers le dossier Téléchargements</string>
+    <string name="password_change_success">Mot de passe modifié avec succès</string>
+    <string name="generic_error">Une erreur s\'est produite. Veuillez réessayer.</string>
+    <string name="network_error">Erreur de connexion réseau. Veuillez vérifier votre connexion internet.</string>
+    
+    <!-- Loading States -->
+    <string name="loading">Chargement...</string>
+    <string name="processing">Traitement...</string>
+    <string name="deleting_account">Suppression du compte...</string>
+    <string name="restoring_account">Restauration du compte...</string>
+    <string name="exporting_data">Exportation des données...</string>
+    <string name="changing_password">Modification du mot de passe...</string>
+    
+    <!-- Error Messages -->
+    <string name="account_not_found">Compte non trouvé</string>
+    <string name="invalid_email">Adresse email invalide</string>
+    <string name="weak_password">Le mot de passe est trop faible</string>
+    <string name="password_mismatch">Les mots de passe ne correspondent pas</string>
+    <string name="operation_failed">Échec de l\'opération</string>
+    <string name="deletion_already_requested">Suppression de compte déjà demandée</string>
+    <string name="restoration_failed">Échec de la restauration du compte</string>
+    <string name="export_failed">Échec de l\'exportation des données</string>
+    
+    <!-- Success Messages -->
+    <string name="deletion_requested">Suppression de compte demandée avec succès</string>
+    <string name="account_restored">Compte restauré avec succès</string>
+    <string name="operation_completed">Opération terminée avec succès</string>
+    <string name="settings_updated">Paramètres mis à jour avec succès</string>
+    
+    <!-- Status Messages -->
+    <string name="status_active">Actif</string>
+    <string name="status_pending_deletion">En Attente de Suppression</string>
+    <string name="status_expired">Expiré</string>
+    <string name="status_restored">Restauré</string>
+    
+    <!-- Actions -->
+    <string name="confirm">Confirmer</string>
+    <string name="cancel">Annuler</string>
+    <string name="ok">OK</string>
+    <string name="yes">Oui</string>
+    <string name="no">Non</string>
+    <string name="close">Fermer</string>
+    <string name="retry">Réessayer</string>
+    <string name="done">Terminé</string>
+    <string name="continue_text">Continuer</string>
+    
+    <!-- Notifications -->
+    <string name="notification_account_deletion_30">La suppression de votre compte a été demandée. Vous avez 30 jours pour restaurer votre compte.</string>
+    <string name="notification_account_deletion_15">15 jours restants pour la suppression du compte. Vous pouvez restaurer votre compte maintenant.</string>
+    <string name="notification_account_deletion_7">7 jours restants pour la suppression du compte. Vos données ont déjà été supprimées.</string>
+    <string name="notification_account_deletion_final">Votre compte a été définitivement supprimé. Toutes vos données et rappels ne sont plus disponibles.</string>
+    <string name="notification_account_restored">Votre compte a été restauré avec succès.</string>
+    
+    <!-- Additional Strings -->
+    <string name="account_info">Informations du Compte</string>
+    <string name="security_settings">Paramètres de Sécurité</string>
+    <string name="data_management">Gestion des Données</string>
+    <string name="account_health">Santé du Compte</string>
+    <string name="data_privacy">Confidentialité des Données</string>
+    <string name="backup_settings">Paramètres de Sauvegarde</string>
+</resources>

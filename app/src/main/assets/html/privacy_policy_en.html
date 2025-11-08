@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Medication Reminder App</title>
+    
+    <!-- Advanced CSS with theme support -->
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --primary-color: #007bff;
+            --secondary-color: #6f42c1;
+            --accent-color: #20c997;
+            --error-color: #dc3545;
+            --warning-color: #ffc107;
+            --border-color: #dee2e6;
+            --card-bg: #ffffff;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --font-main: 'Roboto', 'Arial', sans-serif;
+            --spacing-xs: 8px;
+            --spacing-sm: 12px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --primary-color: #4dabf7;
+            --secondary-color: #9775fa;
+            --accent-color: #63e6be;
+            --error-color: #ff6b6b;
+            --warning-color: #ffd43b;
+            --border-color: #495057;
+            --card-bg: #2d2d2d;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            line-height: 1.7;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: var(--transition);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: var(--spacing-md);
+        }
+        
+        .header {
+            text-align: center;
+            padding: var(--spacing-xl) var(--spacing-md);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius-lg);
+            margin-bottom: var(--spacing-xl);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="privacy" patternUnits="userSpaceOnUse" width="100" height="100"><rect x="10" y="10" width="2" height="2" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23privacy)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content-section {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .content-section h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .section-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+        
+        .content-section p {
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.8;
+        }
+        
+        .content-section ul, .content-section ol {
+            padding-left: var(--spacing-lg);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .content-section li {
+            margin-bottom: var(--spacing-xs);
+            line-height: 1.7;
+        }
+        
+        .important-note {
+            background: var(--warning-color);
+            color: #856404;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--warning-color);
+            margin: var(--spacing-md) 0;
+            font-weight: 500;
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: var(--spacing-md);
+            font-size: 1.3rem;
+        }
+        
+        .contact-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+        
+        .contact-item {
+            padding: var(--spacing-sm);
+            background: rgba(255,255,255,0.1);
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(10px);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: var(--spacing-xl) var(--spacing-md);
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            margin-top: var(--spacing-xl);
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, var(--accent-color) 0%, var(--accent-color) 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 0.2em;
+            background-position: 0 88%;
+            transition: background-size 0.25s ease-in;
+            padding: 0 4px;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--spacing-md) 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: var(--spacing-sm) var(--spacing-md);
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .data-table th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .data-table tr:nth-child(even) {
+            background: var(--bg-secondary);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--spacing-sm);
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .data-table {
+                font-size: 0.9rem;
+            }
+            
+            .data-table th,
+            .data-table td {
+                padding: var(--spacing-xs);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🔒 Privacy Policy</h1>
+            <p>Our commitment to protecting your privacy and securing your medical data</p>
+        </header>
+
+        <div class="content-section">
+            <h2><span class="section-icon">📋</span> Overview</h2>
+            <p><strong>Last Updated:</strong> November 6, 2025</p>
+            <p><strong>Version:</strong> 2.6.0</p>
+            <p>
+                Welcome to the <strong>Medication Reminder App</strong> ("App"). We are committed to protecting 
+                your privacy and ensuring the security of your personal medical data. This policy explains how 
+                we collect, use, and protect your personal information.
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">📊</span> Data We Collect</h2>
+            
+            <h3>Basic Personal Information:</h3>
+            <ul>
+                <li>Full name and email address</li>
+                <li>Contact information (phone number if provided)</li>
+                <li>Date of birth and age</li>
+                <li>Preferred language information</li>
+            </ul>
+
+            <h3>Sensitive Medical Data:</h3>
+            <ul>
+                <li>Medication names and dosages</li>
+                <li>Timing and scheduling of medications</li>
+                <li>Medical conditions and chronic diseases</li>
+                <li>Medication adherence records</li>
+                <li>Interactions with family members (Premium version)</li>
+            </ul>
+
+            <h3>Technical Information:</h3>
+            <ul>
+                <li>Device information and operating system</li>
+                <li>IP address and device location (if available)</li>
+                <li>Browser type and language settings</li>
+                <li>Usage and interaction data with the app</li>
+            </ul>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Data Type</th>
+                        <th>Source</th>
+                        <th>Purpose</th>
+                        <th>Retention</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Personal Data</td>
+                        <td>User Input</td>
+                        <td>Account Creation</td>
+                        <td>Throughout app usage</td>
+                    </tr>
+                    <tr>
+                        <td>Medical Data</td>
+                        <td>User Input</td>
+                        <td>Medication Reminders</td>
+                        <td>Throughout app usage</td>
+                    </tr>
+                    <tr>
+                        <td>Usage Data</td>
+                        <td>App Usage</td>
+                        <td>Service Improvement</td>
+                        <td>12 months</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">🎯</span> How We Use Your Data</h2>
+            
+            <h3>Primary Purposes:</h3>
+            <ol>
+                <li><strong>Service Delivery:</strong> Sending reliable reminders and tracking your adherence</li>
+                <li><strong>Family Sync:</strong> Sharing data with selected family members</li>
+                <li><strong>Continuous Improvement:</strong> Analyzing app usage to enhance user experience</li>
+                <li><strong>Security & Protection:</strong> Protecting your accounts and preventing unauthorized use</li>
+                <li><strong>Communication:</strong> Sending important updates and service notifications</li>
+            </ol>
+
+            <h3>Additional Uses (Premium Version):</h3>
+            <ul>
+                <li>AI-powered smart recommendations for optimal dosing</li>
+                <li>Advanced medical data analysis</li>
+                <li>Sync with smart devices and wearables</li>
+                <li>Generating detailed reports for doctors</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">🤝</span> Data Sharing with Third Parties</h2>
+            
+            <div class="important-note">
+                <strong>Strict Commitment:</strong> We do not sell, rent, or exchange your personal data 
+                with third parties for marketing purposes.
+            </div>
+
+            <h3>Services We Partner With:</h3>
+            <ul>
+                <li><strong>Firebase (Google):</strong> Secure database and authentication management</li>
+                <li><strong>Firebase Analytics:</strong> Anonymous usage analytics</li>
+                <li><strong>Android Device:</strong> Operating system notifications</li>
+                <li><strong>Google Wear OS:</strong> Wearable device integration (optional)</li>
+            </ul>
+
+            <p><strong>Data Sharing Conditions:</strong></p>
+            <ul>
+                <li>All services comply with international security standards</li>
+                <li>Transmitted data is encrypted over secure connections</li>
+                <li>Contracts prohibit data use for any other purpose</li>
+                <li>Immediate deletion when service is discontinued</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">🛡️</span> Data Security and Protection</h2>
+            
+            <h3>Security Measures Implemented:</h3>
+            <ul>
+                <li><strong>Advanced Encryption:</strong> AES-256 for all sensitive medical data</li>
+                <li><strong>Two-Factor Authentication:</strong> Additional protection for premium accounts</li>
+                <li><strong>Biometric Authentication:</strong> Fingerprint and face ID support</li>
+                <li><strong>Security Logs:</strong> Monitoring all data access attempts</li>
+                <li><strong>Secure Backups:</strong> Encrypted data storage</li>
+                <li><strong>Regular Security Audits:</strong> Regular vulnerability testing</li>
+            </ul>
+
+            <div class="important-note">
+                <strong>Important:</strong> Despite all security measures, no method is 100% secure over the internet. 
+                We recommend keeping the app updated and using strong passwords.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">⚖️</span> Your Rights in Your Data</h2>
+            
+            <p>According to applicable data protection laws, you have the following rights:</p>
+            
+            <h3>Access Rights:</h3>
+            <ul>
+                <li>Request a copy of all data we hold about you</li>
+                <li>Know how your data is being used</li>
+                <li>Details of retention periods for your data</li>
+            </ul>
+
+            <h3>Correction and Deletion Rights:</h3>
+            <ul>
+                <li>Modify or correct any inaccurate data</li>
+                <li>Request deletion of all your data ("right to be forgotten")</li>
+                <li>Restrict data processing under certain circumstances</li>
+            </ul>
+
+            <h3>Data Portability Rights:</h3>
+            <ul>
+                <li>Request your data in standard formats (JSON, CSV)</li>
+                <li>Transfer your data to another service</li>
+            </ul>
+
+            <h3>How to Exercise These Rights:</h3>
+            <ol>
+                <li>Use App Settings > Privacy</li>
+                <li>Send a request via email</li>
+                <li>We will respond within 30 days maximum</li>
+            </ol>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">🍪</span> Cookies and Technologies</h2>
+            
+            <p>We use the following technologies to enhance user experience:</p>
+            
+            <h3>In-App:</h3>
+            <ul>
+                <li><strong>Local Settings:</strong> Save language and screen mode preferences</li>
+                <li><strong>Local Storage:</strong> Temporary storage of medications and appointments</li>
+                <li><strong>Identifiers:</strong> Unique ID for usage tracking</li>
+            </ul>
+
+            <p><strong>Control:</strong> You can manage these technologies from app settings or system settings.</p>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">🔄</span> Privacy Policy Updates</h2>
+            
+            <p>We may update this policy from time to time to improve it or comply with new laws. When significant changes occur:</p>
+            
+            <ul>
+                <li>We will send an in-app notification</li>
+                <li>We will email users who have subscribed</li>
+                <li>We will update the "last updated" date at the top of this page</li>
+                <li>Continuing to use the app means you agree to the changes</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">⏰</span> Data Retention Period</h2>
+            
+            <p>We retain your data according to the following schedule:</p>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Data Type</th>
+                        <th>Retention Period</th>
+                        <th>Reason for Retention</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Account Information</td>
+                        <td>Until account deletion</td>
+                        <td>To manage app service</td>
+                    </tr>
+                    <tr>
+                        <td>Medical Data</td>
+                        <td>30 days after deletion</td>
+                        <td>Grace period for account recovery</td>
+                    </tr>
+                    <tr>
+                        <td>Security Logs</td>
+                        <td>12 months</td>
+                        <td>To improve service security</td>
+                    </tr>
+                    <tr>
+                        <td>Usage Data</td>
+                        <td>18 months</td>
+                        <td>To improve and develop the service</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="content-section">
+            <h2><span class="section-icon">⚖️</span> Legal Information</h2>
+            
+            <h3>Compliance with Laws:</h3>
+            <ul>
+                <li>European General Data Protection Regulation (GDPR)</li>
+                <li>California Consumer Privacy Act (CCPA)</li>
+                <li>Data protection laws in other countries</li>
+            </ul>
+
+            <h3>Jurisdiction:</h3>
+            <p>Any disputes will be governed by the courts of... (location based on user law).</p>
+
+            <h3>Exceptions:</h3>
+            <ul>
+                <li>Compliance with legal or court orders</li>
+                <li>Protecting rights, safety, or property</li>
+                <li>Preventing fraud or service abuse</li>
+            </ul>
+        </div>
+
+        <div class="contact-info">
+            <h3>📞 Contact Us About Privacy</h3>
+            <p>If you have any questions about this privacy policy:</p>
+            
+            <div class="contact-details">
+                <div class="contact-item">
+                    <strong>Email</strong><br>
+                    privacy@hppmedicationremimber.com
+                </div>
+                <div class="contact-item">
+                    <strong>Data Protection Officer</strong><br>
+                    dpo@hppmedicationremimber.com
+                </div>
+                <div class="contact-item">
+                    <strong>Complaints Response</strong><br>
+                    legal@hppmedicationremimber.com
+                </div>
+                <div class="contact-item">
+                    <strong>Ultimate Decision Maker</strong><br>
+                    privacy@services.com
+                </div>
+            </div>
+            
+            <p style="margin-top: var(--spacing-md); font-size: 0.9rem; opacity: 0.8;">
+                We respond to all privacy requests within 30 days maximum
+            </p>
+        </div>
+
+        <footer class="footer">
+            <p><strong>Thank you for trusting our app</strong></p>
+            <p>Protecting your privacy is our top priority</p>
+            <p>Version 2.6.0 - Privacy Policy - November 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+            if (e.matches) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        let startTime = Date.now();
+        window.addEventListener('beforeunload', function() {
+            let timeSpent = Date.now() - startTime;
+            console.log('Privacy policy read for:', Math.floor(timeSpent / 1000), 'seconds');
+        });
+    </script>
+</body>
+</html>

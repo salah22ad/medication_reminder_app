@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Account Management -->
+    <string name="account_management_title">Gestión de Cuenta</string>
+    <string name="account_type_premium">Cuenta Premium</string>
+    <string name="account_type_guest">Cuenta Invitado</string>
+    <string name="account_type_family">Cuenta Familiar</string>
+    <string name="registration_date">Fecha de Registro</string>
+    <string name="member_since">Miembro desde %1$s</string>
+    
+    <!-- Account Actions -->
+    <string name="account_management_actions">Acciones de Cuenta</string>
+    <string name="export_data">Exportar Datos</string>
+    <string name="change_password">Cambiar Contraseña</string>
+    <string name="privacy_settings">Configuración de Privacidad</string>
+    
+    <!-- Account Deletion -->
+    <string name="delete_account_section_title">Eliminar Cuenta</string>
+    <string name="delete_account_warning">Advertencia: Eliminar tu cuenta resultará en pérdida permanente de todos tus datos y recordatorios. Esta acción no se puede deshacer.</string>
+    <string name="account_deletion_requested">Eliminación de cuenta solicitada</string>
+    <string name="deletion_countdown">%1$d días restantes hasta eliminación permanente</string>
+    <string name="deletion_hours_remaining">%1$d horas y %2$d minutos restantes</string>
+    <string name="request_account_deletion">Solicitar Eliminación de Cuenta</string>
+    <string name="restore_account">Restaurar Cuenta</string>
+    
+    <!-- Support -->
+    <string name="support_section_title">Soporte y Ayuda</string>
+    <string name="contact_support">Contactar Soporte</string>
+    <string name="view_app_guide">Ver Guía de la Aplicación</string>
+    
+    <!-- Dialog Messages -->
+    <string name="confirm_delete_title">Confirmar Eliminación de Cuenta</string>
+    <string name="confirm_delete_message">¿Estás seguro de que quieres eliminar tu cuenta? Todos tus datos y recordatorios serán eliminados permanentemente.</string>
+    <string name="confirm_delete_dangerous">ADVERTENCIA DE PELIGRO: Esta acción no se puede deshacer. Todos tus datos, recordatorios y archivos relacionados con la cuenta serán eliminados.</string>
+    <string name="delete_confirmation_message">La eliminación de tu cuenta ha sido solicitada. Tienes 30 días para restaurar tu cuenta. Después de este período, todos tus datos serán eliminados permanentemente.</string>
+    <string name="restore_confirmation_message">Tu cuenta ha sido restaurada exitosamente. Ya no estás en período de eliminación.</string>
+    <string name="data_export_success">Tus datos han sido exportados exitosamente a la carpeta de Descargas</string>
+    <string name="password_change_success">Contraseña cambiada exitosamente</string>
+    <string name="generic_error">Ocurrió un error. Por favor inténtalo de nuevo.</string>
+    <string name="network_error">Error de conexión de red. Por favor verifica tu conexión a internet.</string>
+    
+    <!-- Loading States -->
+    <string name="loading">Cargando...</string>
+    <string name="processing">Procesando...</string>
+    <string name="deleting_account">Eliminando cuenta...</string>
+    <string name="restoring_account">Restaurando cuenta...</string>
+    <string name="exporting_data">Exportando datos...</string>
+    <string name="changing_password">Cambiando contraseña...</string>
+    
+    <!-- Error Messages -->
+    <string name="account_not_found">Cuenta no encontrada</string>
+    <string name="invalid_email">Dirección de email inválida</string>
+    <string name="weak_password">La contraseña es muy débil</string>
+    <string name="password_mismatch">Las contraseñas no coinciden</string>
+    <string name="operation_failed">Operación fallida</string>
+    <string name="deletion_already_requested">Eliminación de cuenta ya solicitada</string>
+    <string name="restoration_failed">La restauración de cuenta falló</string>
+    <string name="export_failed">Fallo en exportación de datos</string>
+    
+    <!-- Success Messages -->
+    <string name="deletion_requested">Eliminación de cuenta solicitada exitosamente</string>
+    <string name="account_restored">Cuenta restaurada exitosamente</string>
+    <string name="operation_completed">Operación completada exitosamente</string>
+    <string name="settings_updated">Configuraciones actualizadas exitosamente</string>
+    
+    <!-- Status Messages -->
+    <string name="status_active">Activo</string>
+    <string name="status_pending_deletion">Pendiente de Eliminación</string>
+    <string name="status_expired">Expirado</string>
+    <string name="status_restored">Restaurado</string>
+    
+    <!-- Actions -->
+    <string name="confirm">Confirmar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="ok">OK</string>
+    <string name="yes">Sí</string>
+    <string name="no">No</string>
+    <string name="close">Cerrar</string>
+    <string name="retry">Reintentar</string>
+    <string name="done">Hecho</string>
+    <string name="continue_text">Continuar</string>
+    
+    <!-- Notifications -->
+    <string name="notification_account_deletion_30">La eliminación de tu cuenta ha sido solicitada. Tienes 30 días para restaurar tu cuenta.</string>
+    <string name="notification_account_deletion_15">15 días restantes para eliminación de cuenta. Puedes restaurar tu cuenta ahora.</string>
+    <string name="notification_account_deletion_7">7 días restantes para eliminación de cuenta. Tus datos ya han sido eliminados.</string>
+    <string name="notification_account_deletion_final">Tu cuenta ha sido eliminada permanentemente. Todos tus datos y recordatorios ya no están disponibles.</string>
+    <string name="notification_account_restored">Tu cuenta ha sido restaurada exitosamente.</string>
+    
+    <!-- Additional Strings -->
+    <string name="account_info">Información de Cuenta</string>
+    <string name="security_settings">Configuración de Seguridad</string>
+    <string name="data_management">Gestión de Datos</string>
+    <string name="account_health">Salud de la Cuenta</string>
+    <string name="data_privacy">Privacidad de Datos</string>
+    <string name="backup_settings">Configuración de Respaldo</string>
+</resources>

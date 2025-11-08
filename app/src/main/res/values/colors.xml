@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Colors -->
+    <color name="primary">#2196F3</color>
+    <color name="primary_variant">#1976D2</color>
+    <color name="primary_light">#BBDEFB</color>
+    <color name="primary_dark">#0D47A1</color>
+    
+    <!-- Secondary Colors -->
+    <color name="secondary">#03DAC6</color>
+    <color name="secondary_variant">#018786</color>
+    <color name="secondary_light">#B2DFDB</color>
+    <color name="secondary_dark">#004D40</color>
+    
+    <!-- Background Colors -->
+    <color name="background">#FFFFFF</color>
+    <color name="background_variant">#F5F5F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F8F9FA</color>
+    
+    <!-- Text Colors -->
+    <color name="on_primary">#FFFFFF</color>
+    <color name="on_secondary">#000000</color>
+    <color name="on_background">#000000</color>
+    <color name="on_surface">#000000</color>
+    <color name="on_surface_variant">#757575</color>
+    
+    <!-- Error & Success Colors -->
+    <color name="error">#F44336</color>
+    <color name="error_variant">#D32F2F</color>
+    <color name="success">#4CAF50</color>
+    <color name="success_variant">#388E3C</color>
+    <color name="warning">#FF9800</color>
+    <color name="warning_variant">#F57C00</color>
+    <color name="info">#2196F3</color>
+    <color name="info_variant">#1976D2</color>
+    
+    <!-- Status Colors -->
+    <color name="pending">#FF9800</color>
+    <color name="taken">#4CAF50</color>
+    <color name="missed">#F44336</color>
+    <color name="snoozed">#9C27B0</color>
+    
+    <!-- Card Colors -->
+    <color name="card_background">#FFFFFF</color>
+    <color name="card_border">#E0E0E0</color>
+    <color name="card_shadow">#33000000</color>
+    
+    <!-- Medical Colors -->
+    <color name="medicine_blue">#2196F3</color>
+    <color name="medicine_green">#4CAF50</color>
+    <color name="medicine_red">#F44336</color>
+    <color name="medicine_orange">#FF9800</color>
+    <color name="medicine_purple">#9C27B0</color>
+    <color name="medicine_brown">#795548</color>
+    
+    <!-- Health Metrics Colors -->
+    <color name="weight_normal">#4CAF50</color>
+    <color name="weight_high">#FF9800</color>
+    <color name="weight_critical">#F44336</color>
+    
+    <color name="pressure_normal">#4CAF50</color>
+    <color name="pressure_high">#F44336</color>
+    <color name="pressure_low">#2196F3</color>
+    
+    <color name="glucose_normal">#4CAF50</color>
+    <color name="glucose_high">#FF9800</color>
+    <color name="glucose_critical">#F44336</color>
+    
+    <!-- Divider & Border Colors -->
+    <color name="divider">#E0E0E0</color>
+    <color name="border">#CCCCCC</color>
+    <color name="outline">#BDBDBD</color>
+    
+    <!-- Icon Colors -->
+    <color name="icon_primary">#757575</color>
+    <color name="icon_secondary">#BDBDBD</color>
+    <color name="icon_disabled">#E0E0E0</color>
+    
+    <!-- Dark Theme Colors -->
+    <color name="dark_background">#121212</color>
+    <color name="dark_surface">#1E1E1E</color>
+    <color name="dark_on_background">#FFFFFF</color>
+    <color name="dark_on_surface">#FFFFFF</color>
+    <color name="dark_card_background">#2C2C2C</color>
+    
+    <!-- Ad Colors -->
+    <color name="ad_background">#F5F5F5</color>
+    
+    <!-- Progress Bar Colors -->
+    <color name="progress_background">#E0E0E0</color>
+    <color name="progress_foreground">#2196F3</color>
+    
+    <!-- Button Colors -->
+    <color name="button_primary">#2196F3</color>
+    <color name="button_secondary">#757575</color>
+    <color name="button_success">#4CAF50</color>
+    <color name="button_warning">#FF9800</color>
+    <color name="button_danger">#F44336</color>
+    <color name="button_disabled">#BDBDBD</color>
+    
+    <!-- Status Bar Colors -->
+    <color name="status_bar">#1976D2</color>
+    <color name="status_bar_dark">#0D47A1</color>
+    
+    <!-- Gradient Colors -->
+    <color name="gradient_start">#2196F3</color>
+    <color name="gradient_end">#21CBF3</color>
+    
+    <!-- Transparency -->
+    <color name="transparent">#00000000</color>
+    <color name="half_transparent">#80000000</color>
+    <color name="quarter_transparent">#40000000</color>
+    
+    <!-- Animation Colors -->
+    <color name="ripple_primary">#33000000</color>
+    <color name="ripple_secondary">#66000000</color>
+    
+    <!-- Reminder Status Colors -->
+    <color name="reminder_active">#4CAF50</color>
+    <color name="reminder_completed">#2196F3</color>
+    <color name="reminder_missed">#F44336</color>
+    <color name="reminder_paused">#FF9800</color>
+    
+    <!-- Bottom Navigation Colors -->
+    <color name="bottom_nav_color">#757575</color>
+    <color name="bottom_nav_color_selected">#2196F3</color>
+    
+    <!-- Selector Colors -->
+    <color name="selector_background">#F5F5F5</color>
+    <color name="selector_pressed">#E3F2FD</color>
+    <color name="selector_focused">#BBDEFB</color>
+</resources>

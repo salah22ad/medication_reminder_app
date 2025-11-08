@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditions d'Utilisation - Application de Rappel de Médicaments</title>
+    
+    <!-- CSS Avancé avec Support Thème Clair/Sombre -->
+    <style>
+        /* Variables Racine pour les Couleurs */
+        :root {
+            /* Thème Clair */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --primary-color: #007bff;
+            --secondary-color: #6f42c1;
+            --accent-color: #20c997;
+            --error-color: #dc3545;
+            --warning-color: #ffc107;
+            --border-color: #dee2e6;
+            --card-bg: #ffffff;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            
+            /* Polices */
+            --font-main: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-secondary: 'Roboto Slab', Georgia, serif;
+            
+            /* Espacement */
+            --spacing-xs: 8px;
+            --spacing-sm: 12px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            
+            /* Rayon de Bordure */
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            
+            /* Transitions */
+            --transition: all 0.3s ease;
+        }
+        
+        /* Thème Sombre */
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --primary-color: #4dabf7;
+            --secondary-color: #9775fa;
+            --accent-color: #51cf66;
+            --error-color: #ff6b6b;
+            --warning-color: #ffd43b;
+            --border-color: #495057;
+            --card-bg: #2d2d2d;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        /* Reset et Styles de Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: var(--transition);
+            padding: var(--spacing-md);
+        }
+        
+        /* Section d'En-tête */
+        .header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            padding: var(--spacing-lg);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--border-radius-lg);
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Conteneur de Contenu */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            padding: var(--spacing-xl);
+            transition: var(--transition);
+        }
+        
+        /* Styles de Section */
+        .section {
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .section h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: var(--spacing-md);
+            font-weight: 600;
+        }
+        
+        .section h3 {
+            color: var(--text-primary);
+            font-size: 1.4rem;
+            margin-bottom: var(--spacing-sm);
+            margin-top: var(--spacing-lg);
+            font-weight: 500;
+        }
+        
+        .section p {
+            margin-bottom: var(--spacing-sm);
+            text-align: justify;
+            color: var(--text-secondary);
+        }
+        
+        .section ul {
+            margin: var(--spacing-sm) 0;
+            padding-right: var(--spacing-lg);
+        }
+        
+        .section li {
+            margin-bottom: var(--spacing-xs);
+            color: var(--text-secondary);
+        }
+        
+        /* Boîtes de Mise en Évidence */
+        .highlight-box {
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            color: white;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            margin: var(--spacing-md) 0;
+        }
+        
+        .warning-box {
+            background-color: var(--warning-color);
+            color: var(--text-primary);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            margin: var(--spacing-md) 0;
+            font-weight: 500;
+        }
+        
+        .error-box {
+            background-color: var(--error-color);
+            color: white;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            margin: var(--spacing-md) 0;
+        }
+        
+        /* Dernière Mise à Jour */
+        .last-updated {
+            text-align: center;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-top: var(--spacing-xl);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--border-color);
+        }
+        
+        /* Design Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: var(--spacing-sm);
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: var(--spacing-md);
+            }
+            
+            .section h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Conditions d'Utilisation</h1>
+        <p>Application de Rappel de Médicaments - Conditions Légales</p>
+    </div>
+    
+    <div class="container">
+        <div class="section">
+            <h2>1. Acceptation des Conditions</h2>
+            <p>En téléchargeant, installant, accédant ou utilisant l'Application de Rappel de Médicaments ("Service"), vous acceptez d'être lié par ces Conditions d'Utilisation ("Conditions"). Si vous n'acceptez pas ces Conditions, n'utilisez pas le Service.</p>
+            
+            <p>Ces Conditions s'appliquent à tous les utilisateurs du Service, y compris mais sans s'y limiter aux utilisateurs qui contribuent du Contenu, des informations et d'autres matériaux ou services sur le Service.</p>
+        </div>
+        
+        <div class="section">
+            <h2>2. Description du Service</h2>
+            <p>L'Application de Rappel de Médicaments est une application de santé numérique conçue pour aider les utilisateurs à gérer leurs horaires de médicaments, suivre l'observance médicamenteuse et recevoir des rappels en temps opportun pour prendre leurs médicaments.</p>
+            
+            <div class="highlight-box">
+                <p><strong>Important:</strong> Cette application est uniquement pour l'assistance en gestion de médicaments et n'est pas un substitut aux conseils médicaux professionnels, au diagnostic ou au traitement.</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>3. Responsabilités de l'Utilisateur</h2>
+            <h3>3.1 Inscription au Compte</h3>
+            <p>Pour utiliser certaines fonctionnalités du Service, vous devez vous inscrire pour un compte. Vous acceptez de:</p>
+            <ul>
+                <li>Fournir des informations précises, actuelles et complètes lors de l'inscription</li>
+                <li>Maintenir et mettre à jour promptement les informations de votre compte</li>
+                <li>Maintenir la sécurité du mot de passe de votre compte</li>
+                <li>Accepter tous les risques d'accès non autorisé à votre compte</li>
+                <li>Nous notifier immédiatement de toute utilisation non autorisée de votre compte</li>
+            </ul>
+            
+            <h3>3.2 Utilisation Acceptable</h3>
+            <p>Vous acceptez de ne pas utiliser le Service pour:</p>
+            <ul>
+                <li>Violer toute loi ou réglementation applicable</li>
+                <li>Violer les droits d'autrui</li>
+                <li>Transmettre du contenu nuisible, offensant ou inapproprié</li>
+                <li>Tenter d'obtenir un accès non autorisé au Service</li>
+                <li>Interférer avec le bon fonctionnement du Service</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>4. Avertissement Médical</h2>
+            <div class="warning-box">
+                <p><strong>Avertissement des Conseils Médicaux:</strong> Le Service fournit des outils de gestion de médicaments et des rappels. Ceci ne constitue pas des conseils médicaux, un diagnostic ou un traitement. Consultez toujours votre médecin ou un autre fournisseur de soins de santé qualifié avec toute question que vous pourriez avoir concernant une condition médicale.</p>
+            </div>
+            
+            <p>Nous recommandons fortement que vous:</p>
+            <ul>
+                <li>Consultiez votre fournisseur de soins de santé avant de faire des changements de médicaments</li>
+                <li>Ne cessiez jamais de prendre des médicaments prescrits sans consulter votre médecin</li>
+                <li>Utilisiez le Service comme un complément, pas un remplacement, à la supervision médicale</li>
+                <li>Gardiez les informations de contact d'urgence facilement disponibles</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>5. Confidentialité et Protection des Données</h2>
+            <p>Votre confidentialité est importante pour nous. Veuillez consulter notre Politique de Confidentialité, qui régit également votre utilisation du Service, pour comprendre nos pratiques.</p>
+            
+            <p>Engagements clés de confidentialité:</p>
+            <ul>
+                <li>Nous collectons uniquement les informations nécessaires pour la fonctionnalité du service</li>
+                <li>Vos données de médicaments sont cryptées et stockées en sécurité</li>
+                <li>Nous ne vendons pas vos informations personnelles à des tiers</li>
+                <li>Vous avez le contrôle sur vos données et pouvez demander leur suppression à tout moment</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>6. Disponibilité du Service et Modifications</h2>
+            <p>Nous nous efforçons de fournir un service fiable mais ne pouvons garantir un accès ininterrompu. Le Service peut être temporairement indisponible en raison de:</p>
+            <ul>
+                <li>Maintenance programmée</li>
+                <li>Problèmes techniques</li>
+                <li>Événements de force majeure</li>
+            </ul>
+            
+            <p>Nous nous réservons le droit de modifier, suspendre ou discontinue toute partie du Service à tout moment avec un avis raisonnable aux utilisateurs.</p>
+        </div>
+        
+        <div class="section">
+            <h2>7. Droits de Propriété Intellectuelle</h2>
+            <p>Le Service et son contenu original, fonctionnalités et fonctionnalités sont la propriété du développeur de l'application et sont protégés par les lois internationales sur le droit d'auteur, les marques de commerce, les brevets, les secrets commerciaux et autres lois de propriété intellectuelle.</p>
+            
+            <p>Vous conservez la propriété de votre contenu, mais vous nous accordez une licence pour utiliser, stocker et afficher votre contenu si nécessaire pour fournir le Service.</p>
+        </div>
+        
+        <div class="section">
+            <h2>8. Limitation de Responsabilité</h2>
+            <div class="error-box">
+                <p><strong>Important:</strong> Dans la mesure maximale permise par la loi, le Service est fourni "tel quel" sans garanties d'aucune sorte, expresses ou implicites.</p>
+            </div>
+            
+            <p>En aucun cas nous ne serons responsables de dommages indirects, accessoires, spéciaux, consécutifs ou punitifs, y compris sans limitation, perte de profits, données, utilisation, goodwill ou autres pertes intangibles.</p>
+        </div>
+        
+        <div class="section">
+            <h2>9. Indemnisation</h2>
+            <p>Vous acceptez de défendre, d'indemniser et de tenir indemnes le développeur de l'application, ses affiliés, officiers, agents, employés et partenaires contre toute réclamation, responsabilité, dommages, pertes et dépenses.</p>
+        </div>
+        
+        <div class="section">
+            <h2>10. Résiliation</h2>
+            <p>Nous pouvons résilier ou suspendre votre compte et l'accès au Service immédiatement, sans préavis, pour une conduite que nous croyons violates ces Conditions ou nuisible à d'autres utilisateurs, nous ou des tiers.</p>
+            
+            <p>À la résiliation, votre droit d'utiliser le Service cessera immédiatement.</p>
+        </div>
+        
+        <div class="section">
+            <h2>11. Droit Applicable</h2>
+            <p>Ces Conditions seront régies et interprétées conformément aux lois de [Votre Juridiction], sans tenir compte de ses dispositions sur les conflits de lois.</p>
+        </div>
+        
+        <div class="section">
+            <h2>12. Modifications des Conditions</h2>
+            <p>Nous pouvons modifier ces Conditions à tout moment. Nous notifierons les utilisateurs de changements significatifs via l'application ou par email. Votre utilisation continue du Service après les changements constitue l'acceptation des nouvelles Conditions.</p>
+        </div>
+        
+        <div class="section">
+            <h2>13. Informations de Contact</h2>
+            <p>Si vous avez des questions concernant ces Conditions d'Utilisation, veuillez nous contacter:</p>
+            <ul>
+                <li>Email: support@medicationreminder.app</li>
+                <li>Application: Paramètres → Aide et Support</li>
+            </ul>
+        </div>
+        
+        <div class="last-updated">
+            <p>Dernière Mise à Jour: 6 Novembre 2025</p>
+        </div>
+    </div>
+</body>
+</html>
